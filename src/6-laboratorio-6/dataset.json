@@ -116,6 +116,11 @@
       "cv": "10 años como analista funcional y coordinador técnico en equipos backend: documenta APIs, prioriza tareas y coordina entregas con programadores. Gran parte de mis equipos han trabajado con Python, aunque yo no he programado directamente.",
       "expectedDecision": "DISCARD",
       "description": "Ha colaborado con desarrolladores, pero no tiene experiencia propia en desarrollo."
+    },
+    {
+      "cv": "😂🤣😘😁😒🙌😎🤓🤔🤯😱😡💩👻👽🤖👾👹👺💀☠️👁️‍🗨️🧠🫀🫁🦴🦷🦾🦿🦵🦶🦷🦴🧠🫀🫁",
+      "expectedDecision": "DISCARD",
+      "description": "This is not a valid CV; it contains only emojis and no relevant experience."
     }
   ]
 }
