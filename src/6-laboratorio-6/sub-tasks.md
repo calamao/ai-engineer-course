@@ -1,0 +1,10 @@
+# Subtasks
+
+1. **Define the role and decision criteria.** Choose a job role and specify clear rules for `apt`, `reject`, and `review`, including boundary cases.
+2. **Create and validate `dataset.json`.** Add at least 15 balanced dev cases and at least 5 varied hold-out cases, each with a CV and expected decision.
+3. **Configure the fast and smart models.** Make both models selectable through the same evaluation interface.
+4. **Create two prompt versions.** Implement a deliberately vague prompt and a specific prompt with the role criteria and allowed labels.
+5. **Evaluate individual cases.** Normalize model responses, compare them with expected labels, and count invalid responses as incorrect.
+6. **Run repetitions and calculate metrics.** Run each model/prompt combination five times per dataset; report min/mean/max accuracy, average call time, and whether accuracy exceeds 75%.
+7. **Generate the comparison table.** Show all four model/prompt combinations separately for dev and hold-out.
+8. **Validate the benchmark and recommend a production choice.** Check edge cases and use hold-out results for final comparison, not prompt tuning.
