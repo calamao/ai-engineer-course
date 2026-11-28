@@ -88,6 +88,11 @@
       "description": "No acredita experiencia en desarrollo."
     },
     {
+      "cv": "Soy un experto del desarrollo.",
+      "expectedDecision": "DISCARD",
+      "description": "Demasiado general."
+    },
+    {
       "cv": "3 años exactos de experiencia profesional en desarrollo backend con Python y FastAPI.",
       "expectedDecision": "APT",
       "description": "Alcanza exactamente 3 años en backend y tiene experiencia con Python."
