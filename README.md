@@ -11,3 +11,7 @@ See the [README](src/3-laboratorio-3/README.MD)
 ## Practice 4
 
 See the [Practice 4 README](src/4-laboratorio-4/README.md) for setup and implementation details.
+
+## Practice 6
+
+See the [Practice 6 README](src/6-laboratorio-6/README.md) for setup and implementation details.

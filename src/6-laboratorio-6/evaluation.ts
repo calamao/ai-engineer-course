@@ -3,6 +3,12 @@ import { performance } from "node:perf_hooks";
 import * as z from "zod";
 import { initChatModel } from "langchain";
 import { PROMPTS_TO_EVALUATE } from "./prompts.ts";
+import { createProgressReporter, writeEvaluationReport } from "./reporting.ts";
+import {
+  createRequestScheduler,
+  RateLimitRetriesExhaustedError,
+  type RequestScheduler,
+} from "./request-scheduler.ts";
 
 const PERCENTAGE_THRESHOLD = 75;
 
@@ -14,8 +20,6 @@ const modelOutputSchema = z.object({
     .optional()
     .describe("Razonamiento detrás de la decisión, si está disponible."),
 });
-
-const MODEL_RETRY_ATTEMPTS = 3;
 
 type ModelOutput = z.infer<typeof modelOutputSchema>;
 
@@ -41,6 +45,7 @@ type EvaluateCaseInput = {
   model: EvaluationModel;
   systemPrompt: string;
   testCase: DatasetCase;
+  requestScheduler: RequestScheduler;
   dataset?: DatasetCase[];
 };
 type EvaluationScenario = {
@@ -54,24 +59,55 @@ type CaseEvaluation = {
   reasoning?: string;
   correct: boolean;
   callTimeMs: number;
+  retries: number;
 };
-type CaseReport = CaseEvaluation & {
+type CaseContext = {
   model: string;
   prompt: string;
   dataset: string;
+  repetition: number;
   caseNumber: number;
 };
-type MetricsReport = {
+export type CaseReport = CaseEvaluation & CaseContext;
+export type FailedCaseReport = CaseContext & {
+  expectedDecision: Decision;
+  retries: number;
+  reason: string;
+};
+export type RetryReport = CaseContext & {
+  retries: number;
+  outcome: "success" | "failed";
+};
+export type MetricsReport = {
   model: string;
   prompt: string;
   dataset: string;
-  accuracyPercent: number;
-  averageCallTimeMs: number;
-  passesThreshold: boolean;
+  repetition: number;
+  evaluatedCases: number;
+  failedCases: number;
+  accuracyPercent: number | null;
+  averageCallTimeMs: number | null;
+  passesThreshold: boolean | null;
+};
+export type RepetitionMetricsReport = {
+  model: string;
+  prompt: string;
+  dataset: string;
+  evaluatedCases: number;
+  failedCases: number;
+  validRepetitions: number;
+  minAccuracyPercent: number | null;
+  meanAccuracyPercent: number | null;
+  maxAccuracyPercent: number | null;
+  averageCallTimeMs: number | null;
+  passesThreshold: boolean | null;
 };
 
 export async function runEvaluation(
   modelsToEvaluate: readonly NamedEvaluationModel[],
+  repetitions: number = 1,
+  reportDirectory?: string,
+  requestScheduler?: RequestScheduler,
 ): Promise<void> {
   const dataset = await loadDataset();
   const scenarios: EvaluationScenario[] = [
@@ -83,65 +119,116 @@ export async function runEvaluation(
       fewShotDataset: dataset.dev,
     },
   ];
-  const caseReports: CaseReport[] = [];
-  const metricsReports: MetricsReport[] = [];
-
-  for (const { name, model } of modelsToEvaluate) {
-    for (const prompt of PROMPTS_TO_EVALUATE) {
-      for (const scenario of scenarios) {
-        const scenarioResults: CaseReport[] = [];
-        for (const [caseIndex, testCase] of scenario.testCases.entries()) {
-          const result = await evaluateCase({
-            model,
-            systemPrompt: prompt.systemPrompt,
-            testCase,
-            dataset: scenario.fewShotDataset,
-          });
-          const report: CaseReport = {
-            model: name,
-            prompt: prompt.version,
-            dataset: scenario.name,
-            caseNumber: caseIndex + 1,
-            ...result,
-          };
-          scenarioResults.push(report);
-          caseReports.push(report);
-        }
-        metricsReports.push(
-          calculateMetrics(
-            name,
-            prompt.version,
-            scenario.name,
-            scenarioResults,
-          ),
-        );
-      }
+  for (const scenario of scenarios) {
+    if (scenario.testCases.length === 0) {
+      throw new Error(
+        `Cannot calculate metrics for empty dataset "${scenario.name}".`,
+      );
     }
   }
+  const caseReports: CaseReport[] = [];
+  const metricsReports: MetricsReport[] = [];
+  const failedCases: FailedCaseReport[] = [];
+  const retryReports: RetryReport[] = [];
+  const totalCases =
+    repetitions *
+    modelsToEvaluate.length *
+    PROMPTS_TO_EVALUATE.length *
+    scenarios.reduce((total, scenario) => total + scenario.testCases.length, 0);
+  let completedCases = 0;
+  const progress = createProgressReporter();
+  const scheduler =
+    requestScheduler ??
+    createRequestScheduler({
+      onRetry: progress.retry,
+    });
 
-  console.log("Per-case results:");
-  console.table(
-    caseReports.map((report) => ({
-      model: report.model,
-      prompt: report.prompt,
-      dataset: report.dataset,
-      case: report.caseNumber,
-      expected: report.expectedDecision,
-      actual: report.actualDecision ?? "INVALID",
-      correct: report.correct,
-      callTimeMs: report.callTimeMs.toFixed(1),
-    })),
-  );
-  console.log("Metrics:");
-  console.table(
-    metricsReports.map((report) => ({
-      model: report.model,
-      prompt: report.prompt,
-      dataset: report.dataset,
-      accuracy: `${report.accuracyPercent.toFixed(1)}%`,
-      averageCallTime: `${(report.averageCallTimeMs / 1000).toFixed(2)} s`,
-      over75Percent: report.passesThreshold ? "✓" : "✗",
-    })),
+  try {
+    for (let rep = 0; rep < repetitions; rep++) {
+      for (const { name, model } of modelsToEvaluate) {
+        for (const prompt of PROMPTS_TO_EVALUATE) {
+          for (const scenario of scenarios) {
+            const scenarioResults: CaseReport[] = [];
+            for (const [caseIndex, testCase] of scenario.testCases.entries()) {
+              progress.update({
+                completed: completedCases,
+                total: totalCases,
+                run: rep + 1,
+                repetitions,
+                model: name,
+                prompt: prompt.version,
+                dataset: scenario.name,
+                caseNumber: caseIndex + 1,
+                caseCount: scenario.testCases.length,
+              });
+              const context: CaseContext = {
+                model: name,
+                prompt: prompt.version,
+                dataset: scenario.name,
+                repetition: rep + 1,
+                caseNumber: caseIndex + 1,
+              };
+              try {
+                const result = await evaluateCase({
+                  model,
+                  systemPrompt: prompt.systemPrompt,
+                  testCase,
+                  requestScheduler: scheduler,
+                  dataset: scenario.fewShotDataset,
+                });
+                const report: CaseReport = { ...context, ...result };
+                scenarioResults.push(report);
+                caseReports.push(report);
+                retryReports.push({
+                  ...context,
+                  retries: result.retries,
+                  outcome: "success",
+                });
+              } catch (error) {
+                if (!(error instanceof RateLimitRetriesExhaustedError)) {
+                  throw error;
+                }
+                failedCases.push({
+                  ...context,
+                  expectedDecision: testCase.expectedDecision,
+                  retries: error.retries,
+                  reason: error.message,
+                });
+                retryReports.push({
+                  ...context,
+                  retries: error.retries,
+                  outcome: "failed",
+                });
+              }
+              completedCases++;
+            }
+            metricsReports.push(
+              calculateMetrics(
+                name,
+                prompt.version,
+                scenario.name,
+                rep + 1,
+                scenario.testCases.length,
+                scenarioResults,
+              ),
+            );
+          }
+        }
+      }
+    }
+  } finally {
+    progress.clear();
+  }
+
+  await writeEvaluationReport(
+    caseReports,
+    metricsReports,
+    repetitions > 1
+      ? aggregateRepetitionMetrics(metricsReports, repetitions)
+      : undefined,
+    failedCases,
+    retryReports,
+    reportDirectory,
   );
 }
 
@@ -157,6 +244,7 @@ async function evaluateCase({
   model,
   systemPrompt,
   testCase,
+  requestScheduler,
   dataset,
 }: EvaluateCaseInput): Promise<CaseEvaluation> {
   const fewShotMessages = (dataset ?? [])
@@ -176,14 +264,16 @@ async function evaluateCase({
     });
 
   const startedAt = performance.now();
-  const response = await model
-    .withStructuredOutput(modelOutputSchema, { includeRaw: true })
-    .withRetry({ stopAfterAttempt: MODEL_RETRY_ATTEMPTS })
-    .invoke([
+  const structuredModel = model.withStructuredOutput(modelOutputSchema, {
+    includeRaw: true,
+  });
+  const { value: response, retries } = await requestScheduler.invoke(() =>
+    structuredModel.invoke([
       { role: "system" as const, content: systemPrompt },
       ...fewShotMessages,
       { role: "user" as const, content: testCase.cv },
-    ]);
+    ]),
+  );
   const callTimeMs = performance.now() - startedAt;
   const parsedOutput = modelOutputSchema.safeParse(response.parsed);
 
@@ -193,6 +283,7 @@ async function evaluateCase({
       actualDecision: null,
       correct: false,
       callTimeMs,
+      retries,
     };
   }
 
@@ -207,6 +298,7 @@ async function evaluateCase({
     reasoning: parsedOutput.data.reasoning,
     correct: actualDecision === testCase.expectedDecision,
     callTimeMs,
+    retries,
   };
 }
 
@@ -214,24 +306,93 @@ function calculateMetrics(
   model: string,
   prompt: string,
   dataset: string,
+  repetition: number,
+  caseCount: number,
   results: CaseReport[],
 ): MetricsReport {
-  if (results.length === 0) {
-    throw new Error(`Cannot calculate metrics for empty dataset "${dataset}".`);
-  }
-
   const correctCount = results.filter((result) => result.correct).length;
-  const accuracyPercent = (correctCount / results.length) * 100;
-  const averageCallTimeMs =
-    results.reduce((total, result) => total + result.callTimeMs, 0) /
-    results.length;
+  const accuracyPercent = results.length
+    ? (correctCount / results.length) * 100
+    : null;
+  const averageCallTimeMs = results.length
+    ? results.reduce((total, result) => total + result.callTimeMs, 0) /
+      results.length
+    : null;
 
   return {
     model,
     prompt,
     dataset,
+    repetition,
+    evaluatedCases: results.length,
+    failedCases: caseCount - results.length,
     accuracyPercent,
     averageCallTimeMs,
-    passesThreshold: accuracyPercent > PERCENTAGE_THRESHOLD,
+    passesThreshold:
+      accuracyPercent === null ? null : accuracyPercent > PERCENTAGE_THRESHOLD,
   };
+}
+
+function aggregateRepetitionMetrics(
+  metricsReports: MetricsReport[],
+  repetitions: number,
+): RepetitionMetricsReport[] {
+  const grouped = new Map<string, MetricsReport[]>();
+
+  for (const report of metricsReports) {
+    const key = `${report.model}|${report.prompt}|${report.dataset}`;
+    if (!grouped.has(key)) {
+      grouped.set(key, []);
+    }
+    grouped.get(key)!.push(report);
+  }
+
+  const aggregated: RepetitionMetricsReport[] = [];
+
+  for (const [, reports] of grouped) {
+    if (reports.length !== repetitions) {
+      continue;
+    }
+
+    const validReports = reports.filter(
+      (
+        report,
+      ): report is MetricsReport & {
+        accuracyPercent: number;
+        averageCallTimeMs: number;
+      } => report.accuracyPercent !== null && report.averageCallTimeMs !== null,
+    );
+    const accuracies = validReports.map((r) => r.accuracyPercent);
+    const evaluatedCases = reports.reduce(
+      (total, r) => total + r.evaluatedCases,
+      0,
+    );
+    const failedCases = reports.reduce((total, r) => total + r.failedCases, 0);
+    const meanAccuracy = accuracies.length
+      ? accuracies.reduce((a, b) => a + b, 0) / accuracies.length
+      : null;
+    const avgCallTime = evaluatedCases
+      ? validReports.reduce(
+          (total, r) => total + r.averageCallTimeMs * r.evaluatedCases,
+          0,
+        ) / evaluatedCases
+      : null;
+
+    aggregated.push({
+      model: reports[0]!.model,
+      prompt: reports[0]!.prompt,
+      dataset: reports[0]!.dataset,
+      evaluatedCases,
+      failedCases,
+      validRepetitions: validReports.length,
+      minAccuracyPercent: accuracies.length ? Math.min(...accuracies) : null,
+      meanAccuracyPercent: meanAccuracy,
+      maxAccuracyPercent: accuracies.length ? Math.max(...accuracies) : null,
+      averageCallTimeMs: avgCallTime,
+      passesThreshold:
+        meanAccuracy === null ? null : meanAccuracy > PERCENTAGE_THRESHOLD,
+    });
+  }
+
+  return aggregated;
 }

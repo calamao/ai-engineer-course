@@ -1,0 +1,787 @@
+Per-case results:
+┌─────────┬─────────┬────────┬───────────────────────────┬─────┬──────┬───────────┬───────────┬─────────┬────────────┐
+│ (index) │ model   │ prompt │ dataset                   │ run │ case │ expected  │ actual    │ correct │ callTimeMs │
+├─────────┼─────────┼────────┼───────────────────────────┼─────┼──────┼───────────┼───────────┼─────────┼────────────┤
+│ 0       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10444.0'  │
+│ 1       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 2    │ 'APT'     │ 'APT'     │ true    │ '18007.7'  │
+│ 2       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 3    │ 'APT'     │ 'APT'     │ true    │ '12425.0'  │
+│ 3       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '9181.1'   │
+│ 4       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2100.1'   │
+│ 5       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9504.0'   │
+│ 6       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2943.5'   │
+│ 7       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10492.9'  │
+│ 8       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1143.8'   │
+│ 9       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9081.3'   │
+│ 10      │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3196.6'   │
+│ 11      │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 12   │ 'DISCARD' │ 'REVIEW'  │ false   │ '8393.6'   │
+│ 12      │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 13   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3482.1'   │
+│ 13      │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 14   │ 'DISCARD' │ 'REVIEW'  │ false   │ '9373.5'   │
+│ 14      │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 15   │ 'DISCARD' │ 'REVIEW'  │ false   │ '4000.0'   │
+│ 15      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10394.2'  │
+│ 16      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '19287.1'  │
+│ 17      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 3    │ 'DISCARD' │ 'REVIEW'  │ false   │ '71043.9'  │
+│ 18      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '8653.8'   │
+│ 19      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '3512.8'   │
+│ 20      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 6    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9914.0'   │
+│ 21      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2238.9'   │
+│ 22      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8139.7'   │
+│ 23      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3665.5'   │
+│ 24      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8396.1'   │
+│ 25      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9456.3'   │
+│ 26      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '11362.4'  │
+│ 27      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '7967.1'   │
+│ 28      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9985.1'   │
+│ 29      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8519.9'   │
+│ 30      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9986.3'   │
+│ 31      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '11551.5'  │
+│ 32      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '24258.6'  │
+│ 33      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '35671.0'  │
+│ 34      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '21345.1'  │
+│ 35      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3471.1'   │
+│ 36      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 2    │ 'APT'     │ 'APT'     │ true    │ '35732.0'  │
+│ 37      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 3    │ 'APT'     │ 'APT'     │ true    │ '856.1'    │
+│ 38      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '8407.1'   │
+│ 39      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3808.7'   │
+│ 40      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9130.6'   │
+│ 41      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1605.7'   │
+│ 42      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8916.0'   │
+│ 43      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3624.4'   │
+│ 44      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9368.9'   │
+│ 45      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '3128.1'   │
+│ 46      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '8803.7'   │
+│ 47      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '2229.0'   │
+│ 48      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '8737.7'   │
+│ 49      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '3766.8'   │
+│ 50      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8154.9'   │
+│ 51      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '3085.0'   │
+│ 52      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '8767.6'   │
+│ 53      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '8912.0'   │
+│ 54      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '842.9'    │
+│ 55      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '7870.5'   │
+│ 56      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9655.5'   │
+│ 57      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '1218.7'   │
+│ 58      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '10401.6'  │
+│ 59      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '779.7'    │
+│ 60      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8030.2'   │
+│ 61      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8558.7'   │
+│ 62      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '1099.3'   │
+│ 63      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9124.4'   │
+│ 64      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2949.0'   │
+│ 65      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9057.2'   │
+│ 66      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3395.4'   │
+│ 67      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8605.0'   │
+│ 68      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '3341.6'   │
+│ 69      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9165.9'   │
+│ 70      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2304.1'   │
+│ 71      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 2    │ 'APT'     │ 'APT'     │ true    │ '10288.0'  │
+│ 72      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 3    │ 'APT'     │ 'APT'     │ true    │ '18676.2'  │
+│ 73      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '42128.1'  │
+│ 74      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '11744.8'  │
+│ 75      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 6    │ 'REVIEW'  │ 'APT'     │ false   │ '41852.0'  │
+│ 76      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '12170.9'  │
+│ 77      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10574.7'  │
+│ 78      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2316.3'   │
+│ 79      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 10   │ 'REVIEW'  │ 'APT'     │ false   │ '9260.7'   │
+│ 80      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1574.6'   │
+│ 81      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '9137.8'   │
+│ 82      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '3315.5'   │
+│ 83      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '10520.9'  │
+│ 84      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1528.3'   │
+│ 85      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9476.1'   │
+│ 86      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '2699.2'   │
+│ 87      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10094.7'  │
+│ 88      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9723.8'   │
+│ 89      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '2460.1'   │
+│ 90      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '1757.7'   │
+│ 91      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10163.2'  │
+│ 92      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '1801.9'   │
+│ 93      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '10278.4'  │
+│ 94      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '1854.2'   │
+│ 95      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10434.2'  │
+│ 96      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '947.2'    │
+│ 97      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9466.3'   │
+│ 98      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2080.5'   │
+│ 99      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9479.1'   │
+│ 100     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3388.6'   │
+│ 101     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8397.4'   │
+│ 102     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '5113.6'   │
+│ 103     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '3645.9'   │
+│ 104     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8746.4'   │
+│ 105     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '4384.4'   │
+│ 106     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 2    │ 'APT'     │ 'APT'     │ true    │ '9520.7'   │
+│ 107     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1829.2'   │
+│ 108     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9293.8'   │
+│ 109     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3043.1'   │
+│ 110     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10332.4'  │
+│ 111     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2682.2'   │
+│ 112     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '11532.7'  │
+│ 113     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2148.1'   │
+│ 114     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4622.5'   │
+│ 115     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '4597.7'   │
+│ 116     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '9670.7'   │
+│ 117     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '2846.2'   │
+│ 118     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '9835.8'   │
+│ 119     │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1524.7'   │
+│ 120     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10700.1'  │
+│ 121     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1566.7'   │
+│ 122     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9376.2'   │
+│ 123     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3318.6'   │
+│ 124     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9640.2'   │
+│ 125     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '1717.7'   │
+│ 126     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 7    │ 'REVIEW'  │ 'DISCARD' │ false   │ '11529.0'  │
+│ 127     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3149.6'   │
+│ 128     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '5241.3'   │
+│ 129     │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '5701.0'   │
+│ 130     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'APT'     │ 'APT'     │ true    │ '5758.2'   │
+│ 131     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '4103.5'   │
+│ 132     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10613.3'  │
+│ 133     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1727.4'   │
+│ 134     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8780.3'   │
+│ 135     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3898.6'   │
+│ 136     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9434.9'   │
+│ 137     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1847.6'   │
+│ 138     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '8245.8'   │
+│ 139     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '3981.5'   │
+│ 140     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '942.5'    │
+│ 141     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 2    │ 'APT'     │ 'APT'     │ true    │ '905.8'    │
+│ 142     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1070.4'   │
+│ 143     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1006.6'   │
+│ 144     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '1061.9'   │
+│ 145     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '924.5'    │
+│ 146     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1221.6'   │
+│ 147     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1132.3'   │
+│ 148     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1072.6'   │
+│ 149     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '982.5'    │
+│ 150     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1057.3'   │
+│ 151     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 12   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1834.2'   │
+│ 152     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 13   │ 'DISCARD' │ 'REVIEW'  │ false   │ '9032.7'   │
+│ 153     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 14   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3491.5'   │
+│ 154     │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 15   │ 'DISCARD' │ 'REVIEW'  │ false   │ '8143.7'   │
+│ 155     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3327.2'   │
+│ 156     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8505.9'   │
+│ 157     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 3    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3836.4'   │
+│ 158     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '9107.7'   │
+│ 159     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '3848.4'   │
+│ 160     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 6    │ 'DISCARD' │ 'REVIEW'  │ false   │ '8660.9'   │
+│ 161     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2137.2'   │
+│ 162     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '9355.5'   │
+│ 163     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2697.4'   │
+│ 164     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8775.5'   │
+│ 165     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3184.9'   │
+│ 166     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8423.4'   │
+│ 167     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3636.8'   │
+│ 168     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9486.6'   │
+│ 169     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2976.1'   │
+│ 170     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8916.6'   │
+│ 171     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2181.3'   │
+│ 172     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8197.7'   │
+│ 173     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3467.1'   │
+│ 174     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8291.4'   │
+│ 175     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '4092.2'   │
+│ 176     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 2    │ 'APT'     │ 'APT'     │ true    │ '10464.8'  │
+│ 177     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1753.7'   │
+│ 178     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9459.3'   │
+│ 179     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3341.7'   │
+│ 180     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8955.8'   │
+│ 181     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4016.1'   │
+│ 182     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10006.1'  │
+│ 183     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1132.9'   │
+│ 184     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8922.3'   │
+│ 185     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1988.8'   │
+│ 186     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '9883.6'   │
+│ 187     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '2886.5'   │
+│ 188     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '10013.6'  │
+│ 189     │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1692.9'   │
+│ 190     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8903.7'   │
+│ 191     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '2659.4'   │
+│ 192     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9311.4'   │
+│ 193     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3187.1'   │
+│ 194     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8699.9'   │
+│ 195     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3073.2'   │
+│ 196     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '7792.6'   │
+│ 197     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '9400.3'   │
+│ 198     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '1621.1'   │
+│ 199     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8633.2'   │
+│ 200     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3096.4'   │
+│ 201     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8577.9'   │
+│ 202     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3995.8'   │
+│ 203     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '7504.7'   │
+│ 204     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3114.1'   │
+│ 205     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8220.0'   │
+│ 206     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3512.0'   │
+│ 207     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '7875.8'   │
+│ 208     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '9530.1'   │
+│ 209     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '984.7'    │
+│ 210     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2091.9'   │
+│ 211     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 2    │ 'APT'     │ 'APT'     │ true    │ '1330.2'   │
+│ 212     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1435.3'   │
+│ 213     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1864.0'   │
+│ 214     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1575.3'   │
+│ 215     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 6    │ 'REVIEW'  │ 'APT'     │ false   │ '1298.8'   │
+│ 216     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 7    │ 'REVIEW'  │ 'DISCARD' │ false   │ '6797.8'   │
+│ 217     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 8    │ 'REVIEW'  │ 'DISCARD' │ false   │ '2069.6'   │
+│ 218     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 9    │ 'REVIEW'  │ 'DISCARD' │ false   │ '2059.2'   │
+│ 219     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1936.0'   │
+│ 220     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1413.8'   │
+│ 221     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '1689.6'   │
+│ 222     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '1546.9'   │
+│ 223     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '1592.1'   │
+│ 224     │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '4099.0'   │
+│ 225     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10568.4'  │
+│ 226     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1537.2'   │
+│ 227     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10592.4'  │
+│ 228     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1542.8'   │
+│ 229     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '11833.5'  │
+│ 230     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '1746.4'   │
+│ 231     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3843.7'   │
+│ 232     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '8579.0'   │
+│ 233     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '4354.2'   │
+│ 234     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '4779.5'   │
+│ 235     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8586.9'   │
+│ 236     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '3258.3'   │
+│ 237     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9934.6'   │
+│ 238     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2536.2'   │
+│ 239     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8452.7'   │
+│ 240     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3301.4'   │
+│ 241     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10204.0'  │
+│ 242     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1172.5'   │
+│ 243     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '9381.2'   │
+│ 244     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '3446.1'   │
+│ 245     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9393.5'   │
+│ 246     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 2    │ 'APT'     │ 'APT'     │ true    │ '2680.9'   │
+│ 247     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 3    │ 'APT'     │ 'APT'     │ true    │ '9372.4'   │
+│ 248     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2676.4'   │
+│ 249     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '10809.6'  │
+│ 250     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1997.2'   │
+│ 251     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10342.3'  │
+│ 252     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2692.0'   │
+│ 253     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4528.9'   │
+│ 254     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9457.4'   │
+│ 255     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1656.5'   │
+│ 256     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '9428.2'   │
+│ 257     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '3703.7'   │
+│ 258     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '9395.7'   │
+│ 259     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1692.9'   │
+│ 260     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9711.8'   │
+│ 261     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '2448.0'   │
+│ 262     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10049.5'  │
+│ 263     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2234.3'   │
+│ 264     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9170.4'   │
+│ 265     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '2571.9'   │
+│ 266     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9232.5'   │
+│ 267     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4202.7'   │
+│ 268     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '5808.0'   │
+│ 269     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9668.8'   │
+│ 270     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1056.4'   │
+│ 271     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '7359.3'   │
+│ 272     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9162.4'   │
+│ 273     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1077.1'   │
+│ 274     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9875.5'   │
+│ 275     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '1932.2'   │
+│ 276     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '7760.1'   │
+│ 277     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8891.6'   │
+│ 278     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '1767.8'   │
+│ 279     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8026.6'   │
+│ 280     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1084.1'   │
+│ 281     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 2    │ 'APT'     │ 'APT'     │ true    │ '998.0'    │
+│ 282     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 3    │ 'APT'     │ 'APT'     │ true    │ '950.0'    │
+│ 283     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '10420.9'  │
+│ 284     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '989.3'    │
+│ 285     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1021.1'   │
+│ 286     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1069.4'   │
+│ 287     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1234.4'   │
+│ 288     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1084.2'   │
+│ 289     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1144.0'   │
+│ 290     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '948.5'    │
+│ 291     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 12   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1202.1'   │
+│ 292     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 13   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1051.9'   │
+│ 293     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 14   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3888.0'   │
+│ 294     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 15   │ 'DISCARD' │ 'REVIEW'  │ false   │ '11570.2'  │
+│ 295     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10457.3'  │
+│ 296     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '927.1'    │
+│ 297     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 3    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9272.4'   │
+│ 298     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '3389.5'   │
+│ 299     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '9543.7'   │
+│ 300     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 6    │ 'DISCARD' │ 'REVIEW'  │ false   │ '1802.1'   │
+│ 301     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '18581.3'  │
+│ 302     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '1162.3'   │
+│ 303     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9848.6'   │
+│ 304     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '940.6'    │
+│ 305     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '7405.7'   │
+│ 306     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8038.2'   │
+│ 307     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '2340.7'   │
+│ 308     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '7528.4'   │
+│ 309     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3610.0'   │
+│ 310     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8235.7'   │
+│ 311     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8107.0'   │
+│ 312     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2275.7'   │
+│ 313     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '7795.2'   │
+│ 314     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9528.2'   │
+│ 315     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1306.7'   │
+│ 316     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 2    │ 'APT'     │ 'APT'     │ true    │ '9326.6'   │
+│ 317     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 3    │ 'APT'     │ 'APT'     │ true    │ '2212.6'   │
+│ 318     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9023.9'   │
+│ 319     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2983.0'   │
+│ 320     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9674.4'   │
+│ 321     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2427.9'   │
+│ 322     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8125.9'   │
+│ 323     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3241.5'   │
+│ 324     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9089.4'   │
+│ 325     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '3430.8'   │
+│ 326     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '7950.1'   │
+│ 327     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '8124.9'   │
+│ 328     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '2402.7'   │
+│ 329     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '9919.3'   │
+│ 330     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1092.3'   │
+│ 331     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8916.0'   │
+│ 332     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3766.2'   │
+│ 333     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9150.1'   │
+│ 334     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2134.0'   │
+│ 335     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9605.8'   │
+│ 336     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3903.3'   │
+│ 337     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '8656.4'   │
+│ 338     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2614.6'   │
+│ 339     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9063.7'   │
+│ 340     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1862.6'   │
+│ 341     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '7996.1'   │
+│ 342     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '13052.5'  │
+│ 343     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '789.9'    │
+│ 344     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2170.6'   │
+│ 345     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9210.9'   │
+│ 346     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3116.2'   │
+│ 347     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8432.9'   │
+│ 348     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '3197.4'   │
+│ 349     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9456.1'   │
+│ 350     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2585.4'   │
+│ 351     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 2    │ 'APT'     │ 'APT'     │ true    │ '1564.3'   │
+│ 352     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1888.3'   │
+│ 353     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1804.8'   │
+│ 354     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1579.6'   │
+│ 355     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 6    │ 'REVIEW'  │ 'APT'     │ false   │ '5303.7'   │
+│ 356     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 7    │ 'REVIEW'  │ 'DISCARD' │ false   │ '2135.2'   │
+│ 357     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 8    │ 'REVIEW'  │ 'DISCARD' │ false   │ '2262.5'   │
+│ 358     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1675.7'   │
+│ 359     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4164.2'   │
+│ 360     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1724.5'   │
+│ 361     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '1565.2'   │
+│ 362     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '1759.2'   │
+│ 363     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '1390.1'   │
+│ 364     │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1358.3'   │
+│ 365     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8402.3'   │
+│ 366     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '3506.1'   │
+│ 367     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '11164.3'  │
+│ 368     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1696.7'   │
+│ 369     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 5    │ 'APT'     │ 'DISCARD' │ false   │ '7979.3'   │
+│ 370     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '4554.3'   │
+│ 371     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '5273.9'   │
+│ 372     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '11023.8'  │
+│ 373     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2252.0'   │
+│ 374     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '4396.4'   │
+│ 375     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9814.3'   │
+│ 376     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1073.7'   │
+│ 377     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10243.6'  │
+│ 378     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2201.6'   │
+│ 379     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8861.7'   │
+│ 380     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '2183.1'   │
+│ 381     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9223.4'   │
+│ 382     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3753.1'   │
+│ 383     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '8726.3'   │
+│ 384     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '3537.3'   │
+│ 385     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9972.8'   │
+│ 386     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 2    │ 'APT'     │ 'APT'     │ true    │ '2195.5'   │
+│ 387     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 3    │ 'APT'     │ 'APT'     │ true    │ '10448.2'  │
+│ 388     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1840.9'   │
+│ 389     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '10052.7'  │
+│ 390     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2041.0'   │
+│ 391     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10013.2'  │
+│ 392     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2828.2'   │
+│ 393     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4537.8'   │
+│ 394     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9717.8'   │
+│ 395     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1821.7'   │
+│ 396     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '8630.1'   │
+│ 397     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '4201.8'   │
+│ 398     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '10336.3'  │
+│ 399     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '1397.1'   │
+│ 400     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10623.6'  │
+│ 401     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1577.4'   │
+│ 402     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9456.0'   │
+│ 403     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1738.6'   │
+│ 404     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9556.9'   │
+│ 405     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3359.8'   │
+│ 406     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 7    │ 'REVIEW'  │ 'DISCARD' │ false   │ '11975.7'  │
+│ 407     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3059.4'   │
+│ 408     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3916.0'   │
+│ 409     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '4285.2'   │
+│ 410     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8885.2'   │
+│ 411     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '2228.1'   │
+│ 412     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9452.3'   │
+│ 413     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3709.6'   │
+│ 414     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9197.9'   │
+│ 415     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '2284.4'   │
+│ 416     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9908.0'   │
+│ 417     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1992.2'   │
+│ 418     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '8226.3'   │
+│ 419     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9085.1'   │
+│ 420     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1117.7'   │
+│ 421     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 2    │ 'APT'     │ 'APT'     │ true    │ '930.2'    │
+│ 422     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 3    │ 'APT'     │ 'APT'     │ true    │ '957.5'    │
+│ 423     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1017.2'   │
+│ 424     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1035.6'   │
+│ 425     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1017.0'   │
+│ 426     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1045.5'   │
+│ 427     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1410.6'   │
+│ 428     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1092.3'   │
+│ 429     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '915.7'    │
+│ 430     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1136.1'   │
+│ 431     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 12   │ 'DISCARD' │ 'REVIEW'  │ false   │ '2266.7'   │
+│ 432     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 13   │ 'DISCARD' │ 'REVIEW'  │ false   │ '10060.9'  │
+│ 433     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 14   │ 'DISCARD' │ 'REVIEW'  │ false   │ '1467.9'   │
+│ 434     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 15   │ 'DISCARD' │ 'REVIEW'  │ false   │ '19626.6'  │
+│ 435     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9915.3'   │
+│ 436     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '972.6'    │
+│ 437     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 3    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9263.6'   │
+│ 438     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1992.5'   │
+│ 439     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '9112.0'   │
+│ 440     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 6    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3177.0'   │
+│ 441     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9802.0'   │
+│ 442     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '1921.1'   │
+│ 443     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9396.7'   │
+│ 444     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '2958.5'   │
+│ 445     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8566.5'   │
+│ 446     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '3365.8'   │
+│ 447     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '8968.8'   │
+│ 448     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2883.7'   │
+│ 449     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9140.3'   │
+│ 450     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3285.9'   │
+│ 451     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '7581.2'   │
+│ 452     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3447.7'   │
+│ 453     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '8173.3'   │
+│ 454     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8951.9'   │
+│ 455     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1113.1'   │
+│ 456     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 2    │ 'APT'     │ 'APT'     │ true    │ '8906.0'   │
+│ 457     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 3    │ 'APT'     │ 'APT'     │ true    │ '9164.9'   │
+│ 458     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1120.9'   │
+│ 459     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8457.0'   │
+│ 460     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2462.2'   │
+│ 461     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8826.7'   │
+│ 462     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3972.2'   │
+│ 463     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '11840.4'  │
+│ 464     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10058.5'  │
+│ 465     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1988.4'   │
+│ 466     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '8127.1'   │
+│ 467     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '3186.2'   │
+│ 468     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '20145.8'  │
+│ 469     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '851.7'    │
+│ 470     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3306.0'   │
+│ 471     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '10112.7'  │
+│ 472     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '2538.4'   │
+│ 473     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9642.0'   │
+│ 474     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1302.2'   │
+│ 475     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9247.0'   │
+│ 476     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3303.3'   │
+│ 477     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '10826.9'  │
+│ 478     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '1531.6'   │
+│ 479     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8566.5'   │
+│ 480     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2757.7'   │
+│ 481     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '9015.6'   │
+│ 482     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3169.3'   │
+│ 483     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '7822.5'   │
+│ 484     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3387.7'   │
+│ 485     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '7136.1'   │
+│ 486     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9411.7'   │
+│ 487     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1802.9'   │
+│ 488     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '20827.1'  │
+│ 489     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '3788.1'   │
+│ 490     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2475.7'   │
+│ 491     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 2    │ 'APT'     │ 'APT'     │ true    │ '1291.4'   │
+│ 492     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1717.8'   │
+│ 493     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '1605.5'   │
+│ 494     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1726.9'   │
+│ 495     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 6    │ 'REVIEW'  │ 'APT'     │ false   │ '1482.0'   │
+│ 496     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 7    │ 'REVIEW'  │ 'DISCARD' │ false   │ '1880.6'   │
+│ 497     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 8    │ 'REVIEW'  │ 'DISCARD' │ false   │ '1931.5'   │
+│ 498     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2146.7'   │
+│ 499     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1839.1'   │
+│ 500     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3128.9'   │
+│ 501     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '1825.4'   │
+│ 502     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '1859.2'   │
+│ 503     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '1407.6'   │
+│ 504     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '10312.7'  │
+│ 505     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1626.6'   │
+│ 506     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8878.8'   │
+│ 507     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '4369.6'   │
+│ 508     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9247.7'   │
+│ 509     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '2497.2'   │
+│ 510     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9974.3'   │
+│ 511     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2000.0'   │
+│ 512     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '10739.6'  │
+│ 513     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2779.7'   │
+│ 514     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '4026.2'   │
+│ 515     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8350.6'   │
+│ 516     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8089.8'   │
+│ 517     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '1690.7'   │
+│ 518     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9776.7'   │
+│ 519     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1048.5'   │
+│ 520     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8760.0'   │
+│ 521     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3837.6'   │
+│ 522     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9616.9'   │
+│ 523     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '1969.5'   │
+│ 524     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9234.2'   │
+│ 525     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3039.2'   │
+│ 526     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 2    │ 'APT'     │ 'APT'     │ true    │ '9443.5'   │
+│ 527     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 3    │ 'APT'     │ 'APT'     │ true    │ '2410.5'   │
+│ 528     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9658.5'   │
+│ 529     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2914.7'   │
+│ 530     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8412.8'   │
+│ 531     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4437.3'   │
+│ 532     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '11639.0'  │
+│ 533     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2467.8'   │
+│ 534     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3138.6'   │
+│ 535     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '10362.3'  │
+│ 536     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '1790.6'   │
+│ 537     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '8897.4'   │
+│ 538     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '2902.0'   │
+│ 539     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '10733.8'  │
+│ 540     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1541.9'   │
+│ 541     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '10044.7'  │
+│ 542     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '2412.6'   │
+│ 543     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '10283.2'  │
+│ 544     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1729.6'   │
+│ 545     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9950.8'   │
+│ 546     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2426.1'   │
+│ 547     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '5188.9'   │
+│ 548     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '10134.8'  │
+│ 549     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '1558.7'   │
+│ 550     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9545.1'   │
+│ 551     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '974.8'    │
+│ 552     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9722.0'   │
+│ 553     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3883.4'   │
+│ 554     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9130.5'   │
+│ 555     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '1824.3'   │
+│ 556     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10235.3'  │
+│ 557     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2102.9'   │
+│ 558     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '9642.8'   │
+│ 559     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '2418.8'   │
+│ 560     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1003.2'   │
+│ 561     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 2    │ 'APT'     │ 'APT'     │ true    │ '935.8'    │
+│ 562     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 3    │ 'APT'     │ 'APT'     │ true    │ '982.0'    │
+│ 563     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1168.7'   │
+│ 564     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '916.4'    │
+│ 565     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1093.2'   │
+│ 566     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1086.1'   │
+│ 567     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1052.7'   │
+│ 568     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1232.9'   │
+│ 569     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1094.8'   │
+│ 570     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 11   │ 'DISCARD' │ 'REVIEW'  │ false   │ '972.5'    │
+│ 571     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 12   │ 'DISCARD' │ 'REVIEW'  │ false   │ '2219.8'   │
+│ 572     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 13   │ 'DISCARD' │ 'REVIEW'  │ false   │ '8462.9'   │
+│ 573     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 14   │ 'DISCARD' │ 'REVIEW'  │ false   │ '3731.1'   │
+│ 574     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 15   │ 'DISCARD' │ 'REVIEW'  │ false   │ '8857.0'   │
+│ 575     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '2878.4'   │
+│ 576     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '9746.4'   │
+│ 577     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 3    │ 'DISCARD' │ 'REVIEW'  │ false   │ '1749.5'   │
+│ 578     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '10365.0'  │
+│ 579     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '1627.2'   │
+│ 580     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 6    │ 'DISCARD' │ 'REVIEW'  │ false   │ '8393.3'   │
+│ 581     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9557.7'   │
+│ 582     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '1137.9'   │
+│ 583     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '8479.9'   │
+│ 584     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '2885.3'   │
+│ 585     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9229.6'   │
+│ 586     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1923.2'   │
+│ 587     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '9370.9'   │
+│ 588     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3555.5'   │
+│ 589     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '7404.6'   │
+│ 590     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8911.0'   │
+│ 591     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1078.5'   │
+│ 592     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '7942.2'   │
+│ 593     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '9356.2'   │
+│ 594     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '1072.7'   │
+│ 595     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '8331.4'   │
+│ 596     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 2    │ 'APT'     │ 'APT'     │ true    │ '3268.5'   │
+│ 597     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 3    │ 'APT'     │ 'APT'     │ true    │ '11237.7'  │
+│ 598     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '931.4'    │
+│ 599     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '8587.3'   │
+│ 600     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3664.6'   │
+│ 601     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10254.6'  │
+│ 602     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1873.7'   │
+│ 603     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8959.9'   │
+│ 604     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '3553.7'   │
+│ 605     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '9168.1'   │
+│ 606     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '2581.3'   │
+│ 607     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '7569.3'   │
+│ 608     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '3339.3'   │
+│ 609     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '9755.4'   │
+│ 610     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '3177.9'   │
+│ 611     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '9677.0'   │
+│ 612     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '2107.7'   │
+│ 613     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9332.4'   │
+│ 614     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '3265.7'   │
+│ 615     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9443.1'   │
+│ 616     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1898.4'   │
+│ 617     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '9204.3'   │
+│ 618     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '3920.0'   │
+│ 619     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8725.2'   │
+│ 620     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1813.1'   │
+│ 621     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '8904.4'   │
+│ 622     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3459.4'   │
+│ 623     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9594.4'   │
+│ 624     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1922.8'   │
+│ 625     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9326.9'   │
+│ 626     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2466.8'   │
+│ 627     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '12978.6'  │
+│ 628     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '8750.9'   │
+│ 629     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '2158.5'   │
+│ 630     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1847.4'   │
+│ 631     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 2    │ 'APT'     │ 'APT'     │ true    │ '1859.2'   │
+│ 632     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1660.1'   │
+│ 633     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 4    │ 'APT'     │ 'REVIEW'  │ false   │ '1669.2'   │
+│ 634     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1479.3'   │
+│ 635     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 6    │ 'REVIEW'  │ 'APT'     │ false   │ '1680.4'   │
+│ 636     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2224.2'   │
+│ 637     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 8    │ 'REVIEW'  │ 'DISCARD' │ false   │ '2022.2'   │
+│ 638     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1842.8'   │
+│ 639     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1726.3'   │
+│ 640     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '1426.0'   │
+│ 641     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '1718.0'   │
+│ 642     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '1646.6'   │
+│ 643     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '4265.6'   │
+│ 644     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '9953.0'   │
+│ 645     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1684.1'   │
+│ 646     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '7862.8'   │
+│ 647     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '4620.4'   │
+│ 648     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9374.3'   │
+│ 649     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 5    │ 'APT'     │ 'REVIEW'  │ false   │ '2662.5'   │
+│ 650     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9058.2'   │
+│ 651     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2068.8'   │
+│ 652     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 8    │ 'REVIEW'  │ 'APT'     │ false   │ '9850.8'   │
+│ 653     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2325.3'   │
+│ 654     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '9808.8'   │
+│ 655     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '1086.5'   │
+│ 656     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '9327.2'   │
+│ 657     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '3192.4'   │
+│ 658     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '9441.2'   │
+│ 659     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '2279.8'   │
+│ 660     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '8428.1'   │
+│ 661     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '4020.0'   │
+│ 662     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '8723.4'   │
+│ 663     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '3205.8'   │
+│ 664     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '8403.5'   │
+│ 665     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '4769.1'   │
+│ 666     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 2    │ 'APT'     │ 'APT'     │ true    │ '9821.0'   │
+│ 667     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 3    │ 'APT'     │ 'APT'     │ true    │ '1986.4'   │
+│ 668     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '10727.6'  │
+│ 669     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '1967.5'   │
+│ 670     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 6    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9383.7'   │
+│ 671     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2613.9'   │
+│ 672     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '5544.5'   │
+│ 673     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 9    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '10812.9'  │
+│ 674     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 10   │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2202.2'   │
+│ 675     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 11   │ 'DISCARD' │ 'DISCARD' │ true    │ '4283.1'   │
+│ 676     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 12   │ 'DISCARD' │ 'DISCARD' │ true    │ '9631.3'   │
+│ 677     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 13   │ 'DISCARD' │ 'DISCARD' │ true    │ '1398.0'   │
+│ 678     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 14   │ 'DISCARD' │ 'DISCARD' │ true    │ '9183.1'   │
+│ 679     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 15   │ 'DISCARD' │ 'DISCARD' │ true    │ '3541.4'   │
+│ 680     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '9037.8'   │
+│ 681     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '3853.3'   │
+│ 682     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '10212.6'  │
+│ 683     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '2063.2'   │
+│ 684     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '4209.1'   │
+│ 685     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '9951.3'   │
+│ 686     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '2879.4'   │
+│ 687     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '11065.0'  │
+│ 688     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 9    │ 'DISCARD' │ 'REVIEW'  │ false   │ '2207.7'   │
+│ 689     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '3980.9'   │
+│ 690     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'APT'     │ 'APT'     │ true    │ '10745.6'  │
+│ 691     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'DISCARD' │ 'DISCARD' │ true    │ '1080.2'   │
+│ 692     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'DISCARD' │ 'DISCARD' │ true    │ '8701.0'   │
+│ 693     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'APT'     │ 'APT'     │ true    │ '3107.4'   │
+│ 694     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'APT'     │ 'APT'     │ true    │ '9672.2'   │
+│ 695     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'DISCARD' │ 'DISCARD' │ true    │ '3247.9'   │
+│ 696     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 7    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '9730.0'   │
+│ 697     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'REVIEW'  │ 'REVIEW'  │ true    │ '1236.5'   │
+│ 698     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'DISCARD' │ 'DISCARD' │ true    │ '9674.3'   │
+│ 699     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 10   │ 'DISCARD' │ 'DISCARD' │ true    │ '2145.2'   │
+└─────────┴─────────┴────────┴───────────────────────────┴─────┴──────┴───────────┴───────────┴─────────┴────────────┘
+Metrics:
+┌─────────┬─────────┬────────┬───────────────────────────┬─────┬───────────┬────────┬──────────┬─────────────────┬───────────────┐
+│ (index) │ model   │ prompt │ dataset                   │ run │ evaluated │ failed │ accuracy │ averageCallTime │ over75Percent │
+├─────────┼─────────┼────────┼───────────────────────────┼─────┼───────────┼────────┼──────────┼─────────────────┼───────────────┤
+│ 0       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 15        │ 0      │ '60.0%'  │ '7.58 s'        │ '✗'           │
+│ 1       │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 10        │ 0      │ '50.0%'  │ '14.52 s'       │ '✗'           │
+│ 2       │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10        │ 0      │ '90.0%'  │ '15.01 s'       │ '✓'           │
+│ 3       │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 15        │ 0      │ '100.0%' │ '7.44 s'        │ '✓'           │
+│ 4       │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 10        │ 0      │ '80.0%'  │ '5.97 s'        │ '✓'           │
+│ 5       │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 10        │ 0      │ '100.0%' │ '6.33 s'        │ '✓'           │
+│ 6       │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 15        │ 0      │ '80.0%'  │ '12.49 s'       │ '✓'           │
+│ 7       │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 10        │ 0      │ '70.0%'  │ '6.03 s'        │ '✗'           │
+│ 8       │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10        │ 0      │ '100.0%' │ '6.17 s'        │ '✓'           │
+│ 9       │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 15        │ 0      │ '100.0%' │ '5.86 s'        │ '✓'           │
+│ 10      │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 10        │ 0      │ '80.0%'  │ '6.19 s'        │ '✓'           │
+│ 11      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 10        │ 0      │ '100.0%' │ '5.84 s'        │ '✓'           │
+│ 12      │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 15        │ 0      │ '53.3%'  │ '2.26 s'        │ '✗'           │
+│ 13      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 10        │ 0      │ '40.0%'  │ '6.03 s'        │ '✗'           │
+│ 14      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 10        │ 0      │ '90.0%'  │ '5.88 s'        │ '✓'           │
+│ 15      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 15        │ 0      │ '100.0%' │ '5.91 s'        │ '✓'           │
+│ 16      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 10        │ 0      │ '80.0%'  │ '6.33 s'        │ '✓'           │
+│ 17      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 10        │ 0      │ '100.0%' │ '5.64 s'        │ '✓'           │
+│ 18      │ 'smart' │ 'v1'   │ 'dev'                     │ 2   │ 15        │ 0      │ '66.7%'  │ '2.19 s'        │ '✗'           │
+│ 19      │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 10        │ 0      │ '70.0%'  │ '5.94 s'        │ '✗'           │
+│ 20      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 10        │ 0      │ '100.0%' │ '6.03 s'        │ '✓'           │
+│ 21      │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 15        │ 0      │ '100.0%' │ '5.99 s'        │ '✓'           │
+│ 22      │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 10        │ 0      │ '90.0%'  │ '6.51 s'        │ '✓'           │
+│ 23      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 10        │ 0      │ '100.0%' │ '5.69 s'        │ '✓'           │
+│ 24      │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 15        │ 0      │ '60.0%'  │ '2.58 s'        │ '✗'           │
+│ 25      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 10        │ 0      │ '40.0%'  │ '6.59 s'        │ '✗'           │
+│ 26      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 10        │ 0      │ '90.0%'  │ '6.49 s'        │ '✓'           │
+│ 27      │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 15        │ 0      │ '100.0%' │ '5.95 s'        │ '✓'           │
+│ 28      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 10        │ 0      │ '80.0%'  │ '5.89 s'        │ '✓'           │
+│ 29      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10        │ 0      │ '100.0%' │ '5.93 s'        │ '✓'           │
+│ 30      │ 'smart' │ 'v1'   │ 'dev'                     │ 3   │ 15        │ 0      │ '80.0%'  │ '2.18 s'        │ '✓'           │
+│ 31      │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 10        │ 0      │ '70.0%'  │ '6.02 s'        │ '✗'           │
+│ 32      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 10        │ 0      │ '100.0%' │ '5.96 s'        │ '✓'           │
+│ 33      │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 15        │ 0      │ '100.0%' │ '6.00 s'        │ '✓'           │
+│ 34      │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 10        │ 0      │ '80.0%'  │ '5.95 s'        │ '✓'           │
+│ 35      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10        │ 0      │ '90.0%'  │ '6.50 s'        │ '✓'           │
+│ 36      │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 15        │ 0      │ '60.0%'  │ '3.01 s'        │ '✗'           │
+│ 37      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 10        │ 0      │ '40.0%'  │ '5.85 s'        │ '✗'           │
+│ 38      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10        │ 0      │ '90.0%'  │ '6.44 s'        │ '✓'           │
+│ 39      │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 15        │ 0      │ '100.0%' │ '6.68 s'        │ '✓'           │
+│ 40      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 10        │ 0      │ '80.0%'  │ '6.04 s'        │ '✓'           │
+│ 41      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 10        │ 0      │ '100.0%' │ '6.91 s'        │ '✓'           │
+│ 42      │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 15        │ 0      │ '73.3%'  │ '2.44 s'        │ '✗'           │
+│ 43      │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 10        │ 0      │ '70.0%'  │ '5.61 s'        │ '✗'           │
+│ 44      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10        │ 0      │ '100.0%' │ '6.24 s'        │ '✓'           │
+│ 45      │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 15        │ 0      │ '100.0%' │ '6.15 s'        │ '✓'           │
+│ 46      │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 10        │ 0      │ '90.0%'  │ '5.53 s'        │ '✓'           │
+│ 47      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 10        │ 0      │ '100.0%' │ '5.95 s'        │ '✓'           │
+│ 48      │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 15        │ 0      │ '60.0%'  │ '2.32 s'        │ '✗'           │
+│ 49      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 10        │ 0      │ '40.0%'  │ '5.68 s'        │ '✗'           │
+│ 50      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 10        │ 0      │ '90.0%'  │ '5.98 s'        │ '✓'           │
+│ 51      │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 15        │ 0      │ '100.0%' │ '6.21 s'        │ '✓'           │
+│ 52      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 10        │ 0      │ '80.0%'  │ '6.08 s'        │ '✓'           │
+│ 53      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 10        │ 0      │ '100.0%' │ '6.14 s'        │ '✓'           │
+│ 54      │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 15        │ 0      │ '80.0%'  │ '2.47 s'        │ '✓'           │
+│ 55      │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 10        │ 0      │ '70.0%'  │ '5.93 s'        │ '✗'           │
+│ 56      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 10        │ 0      │ '100.0%' │ '5.81 s'        │ '✓'           │
+│ 57      │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 15        │ 0      │ '100.0%' │ '5.86 s'        │ '✓'           │
+│ 58      │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 10        │ 0      │ '90.0%'  │ '5.95 s'        │ '✓'           │
+│ 59      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 10        │ 0      │ '100.0%' │ '5.93 s'        │ '✓'           │
+└─────────┴─────────┴────────┴───────────────────────────┴─────┴───────────┴────────┴──────────┴─────────────────┴───────────────┘
+Repetition Summary (min/mean/max accuracy):
+┌─────────┬─────────┬────────┬───────────────────────────┬───────────┬────────┬───────────┬─────────────┬──────────────┬─────────────┬─────────────────┬───────────────┐
+│ (index) │ model   │ prompt │ dataset                   │ evaluated │ failed │ validRuns │ minAccuracy │ meanAccuracy │ maxAccuracy │ averageCallTime │ over75Percent │
+├─────────┼─────────┼────────┼───────────────────────────┼───────────┼────────┼───────────┼─────────────┼──────────────┼─────────────┼─────────────────┼───────────────┤
+│ 0       │ 'fast'  │ 'v1'   │ 'dev'                     │ 75        │ 0      │ 5         │ '53.3%'     │ '58.7%'      │ '60.0%'     │ '3.55 s'        │ '✗'           │
+│ 1       │ 'fast'  │ 'v1'   │ 'hold-out'                │ 50        │ 0      │ 5         │ '40.0%'     │ '42.0%'      │ '50.0%'     │ '7.74 s'        │ '✗'           │
+│ 2       │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 50        │ 0      │ 5         │ '90.0%'     │ '90.0%'      │ '90.0%'     │ '7.96 s'        │ '✓'           │
+│ 3       │ 'fast'  │ 'v2'   │ 'dev'                     │ 75        │ 0      │ 5         │ '100.0%'    │ '100.0%'     │ '100.0%'    │ '6.44 s'        │ '✓'           │
+│ 4       │ 'fast'  │ 'v2'   │ 'hold-out'                │ 50        │ 0      │ 5         │ '80.0%'     │ '80.0%'      │ '80.0%'     │ '6.06 s'        │ '✓'           │
+│ 5       │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 50        │ 0      │ 5         │ '100.0%'    │ '100.0%'     │ '100.0%'    │ '6.19 s'        │ '✓'           │
+│ 6       │ 'smart' │ 'v1'   │ 'dev'                     │ 75        │ 0      │ 5         │ '66.7%'     │ '76.0%'      │ '80.0%'     │ '4.35 s'        │ '✓'           │
+│ 7       │ 'smart' │ 'v1'   │ 'hold-out'                │ 50        │ 0      │ 5         │ '70.0%'     │ '70.0%'      │ '70.0%'     │ '5.91 s'        │ '✗'           │
+│ 8       │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 50        │ 0      │ 5         │ '100.0%'    │ '100.0%'     │ '100.0%'    │ '6.04 s'        │ '✓'           │
+│ 9       │ 'smart' │ 'v2'   │ 'dev'                     │ 75        │ 0      │ 5         │ '100.0%'    │ '100.0%'     │ '100.0%'    │ '5.97 s'        │ '✓'           │
+│ 10      │ 'smart' │ 'v2'   │ 'hold-out'                │ 50        │ 0      │ 5         │ '80.0%'     │ '86.0%'      │ '90.0%'     │ '6.03 s'        │ '✓'           │
+│ 11      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 50        │ 0      │ 5         │ '90.0%'     │ '98.0%'      │ '100.0%'    │ '5.98 s'        │ '✓'           │
+└─────────┴─────────┴────────┴───────────────────────────┴───────────┴────────┴───────────┴─────────────┴──────────────┴─────────────┴─────────────────┴───────────────┘

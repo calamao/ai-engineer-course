@@ -12,6 +12,7 @@
 - model/prompt against holdout-set with dev-set as "test cases" to improve model. (this checks how dev-set helps with finetuning)
 
 console.log formatted table to see all cases.
+The [reporting helper](./reporting.ts) updates progress on a single stdout line in an interactive terminal and clears it before the final tables. When stdout is redirected, progress is omitted. Each completed evaluation saves separate evaluation, failed-execution, and retry `.log` reports in `reports/`; their paths are printed after the tables. Cases that exhaust retryable 429s are excluded from accuracy, not counted as incorrect.
 
 7. **Run repetitions and calculate metrics.** Run each model/prompt combination five times per dataset; report min/mean/max accuracy.
 8. **Generate the comparison table.** Show all four model/prompt combinations separately for dev and hold-out.

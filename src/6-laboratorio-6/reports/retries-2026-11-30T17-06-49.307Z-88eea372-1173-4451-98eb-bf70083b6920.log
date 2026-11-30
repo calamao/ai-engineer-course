@@ -1,0 +1,311 @@
+Retries: 326 across 306 executions (zero-retry executions omitted)
+┌─────────┬─────────┬────────┬───────────────────────────┬─────┬──────┬───────────┬─────────┐
+│ (index) │ model   │ prompt │ dataset                   │ run │ case │ outcome   │ retries │
+├─────────┼─────────┼────────┼───────────────────────────┼─────┼──────┼───────────┼─────────┤
+│ 0       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 1    │ 'success' │ 1       │
+│ 1       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 2    │ 'success' │ 2       │
+│ 2       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 3    │ 'success' │ 1       │
+│ 3       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 4    │ 'success' │ 1       │
+│ 4       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 6    │ 'success' │ 1       │
+│ 5       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 8    │ 'success' │ 1       │
+│ 6       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 10   │ 'success' │ 1       │
+│ 7       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 12   │ 'success' │ 1       │
+│ 8       │ 'fast'  │ 'v1'   │ 'dev'                     │ 1   │ 14   │ 'success' │ 1       │
+│ 9       │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 1    │ 'success' │ 1       │
+│ 10      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 2    │ 'success' │ 2       │
+│ 11      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 3    │ 'success' │ 4       │
+│ 12      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 4    │ 'success' │ 1       │
+│ 13      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 6    │ 'success' │ 1       │
+│ 14      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 8    │ 'success' │ 1       │
+│ 15      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 1   │ 10   │ 'success' │ 1       │
+│ 16      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'success' │ 1       │
+│ 17      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'success' │ 1       │
+│ 18      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'success' │ 1       │
+│ 19      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'success' │ 1       │
+│ 20      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'success' │ 1       │
+│ 21      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'success' │ 1       │
+│ 22      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'success' │ 1       │
+│ 23      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'success' │ 2       │
+│ 24      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'success' │ 3       │
+│ 25      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'success' │ 2       │
+│ 26      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 2    │ 'success' │ 3       │
+│ 27      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 4    │ 'success' │ 1       │
+│ 28      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 6    │ 'success' │ 1       │
+│ 29      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 8    │ 'success' │ 1       │
+│ 30      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 10   │ 'success' │ 1       │
+│ 31      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 12   │ 'success' │ 1       │
+│ 32      │ 'fast'  │ 'v2'   │ 'dev'                     │ 1   │ 14   │ 'success' │ 1       │
+│ 33      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 1    │ 'success' │ 1       │
+│ 34      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 3    │ 'success' │ 1       │
+│ 35      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 4    │ 'success' │ 1       │
+│ 36      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 6    │ 'success' │ 1       │
+│ 37      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 7    │ 'success' │ 1       │
+│ 38      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 1   │ 9    │ 'success' │ 1       │
+│ 39      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'success' │ 1       │
+│ 40      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 2    │ 'success' │ 1       │
+│ 41      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 4    │ 'success' │ 1       │
+│ 42      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 6    │ 'success' │ 1       │
+│ 43      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 8    │ 'success' │ 1       │
+│ 44      │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'success' │ 1       │
+│ 45      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 2    │ 'success' │ 1       │
+│ 46      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 3    │ 'success' │ 2       │
+│ 47      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 4    │ 'success' │ 3       │
+│ 48      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 5    │ 'success' │ 1       │
+│ 49      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 6    │ 'success' │ 3       │
+│ 50      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 7    │ 'success' │ 1       │
+│ 51      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 8    │ 'success' │ 1       │
+│ 52      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 10   │ 'success' │ 1       │
+│ 53      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 12   │ 'success' │ 1       │
+│ 54      │ 'smart' │ 'v1'   │ 'dev'                     │ 1   │ 14   │ 'success' │ 1       │
+│ 55      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 1    │ 'success' │ 1       │
+│ 56      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 3    │ 'success' │ 1       │
+│ 57      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 7    │ 'success' │ 1       │
+│ 58      │ 'smart' │ 'v1'   │ 'hold-out'                │ 1   │ 9    │ 'success' │ 1       │
+│ 59      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 1    │ 'success' │ 1       │
+│ 60      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'success' │ 1       │
+│ 61      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'success' │ 1       │
+│ 62      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'success' │ 1       │
+│ 63      │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 1   │ 10   │ 'success' │ 1       │
+│ 64      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 2    │ 'success' │ 1       │
+│ 65      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 4    │ 'success' │ 1       │
+│ 66      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 6    │ 'success' │ 1       │
+│ 67      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 8    │ 'success' │ 1       │
+│ 68      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 12   │ 'success' │ 1       │
+│ 69      │ 'smart' │ 'v2'   │ 'dev'                     │ 1   │ 14   │ 'success' │ 1       │
+│ 70      │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 1    │ 'success' │ 1       │
+│ 71      │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 3    │ 'success' │ 1       │
+│ 72      │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 5    │ 'success' │ 1       │
+│ 73      │ 'smart' │ 'v2'   │ 'hold-out'                │ 1   │ 7    │ 'success' │ 1       │
+│ 74      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 3    │ 'success' │ 1       │
+│ 75      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 5    │ 'success' │ 1       │
+│ 76      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 7    │ 'success' │ 1       │
+│ 77      │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 1   │ 9    │ 'success' │ 1       │
+│ 78      │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 13   │ 'success' │ 1       │
+│ 79      │ 'fast'  │ 'v1'   │ 'dev'                     │ 2   │ 15   │ 'success' │ 1       │
+│ 80      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 2    │ 'success' │ 1       │
+│ 81      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 4    │ 'success' │ 1       │
+│ 82      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 6    │ 'success' │ 1       │
+│ 83      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 8    │ 'success' │ 1       │
+│ 84      │ 'fast'  │ 'v1'   │ 'hold-out'                │ 2   │ 10   │ 'success' │ 1       │
+│ 85      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'success' │ 1       │
+│ 86      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'success' │ 1       │
+│ 87      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'success' │ 1       │
+│ 88      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'success' │ 1       │
+│ 89      │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'success' │ 1       │
+│ 90      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 2    │ 'success' │ 1       │
+│ 91      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 4    │ 'success' │ 1       │
+│ 92      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 6    │ 'success' │ 1       │
+│ 93      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 8    │ 'success' │ 1       │
+│ 94      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 10   │ 'success' │ 1       │
+│ 95      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 12   │ 'success' │ 1       │
+│ 96      │ 'fast'  │ 'v2'   │ 'dev'                     │ 2   │ 14   │ 'success' │ 1       │
+│ 97      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 1    │ 'success' │ 1       │
+│ 98      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 3    │ 'success' │ 1       │
+│ 99      │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 5    │ 'success' │ 1       │
+│ 100     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 7    │ 'success' │ 1       │
+│ 101     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 8    │ 'success' │ 1       │
+│ 102     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 2   │ 10   │ 'success' │ 1       │
+│ 103     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'success' │ 1       │
+│ 104     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 4    │ 'success' │ 1       │
+│ 105     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 6    │ 'success' │ 1       │
+│ 106     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'success' │ 1       │
+│ 107     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'success' │ 1       │
+│ 108     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 1    │ 'success' │ 1       │
+│ 109     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 3    │ 'success' │ 1       │
+│ 110     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 5    │ 'success' │ 1       │
+│ 111     │ 'smart' │ 'v1'   │ 'hold-out'                │ 2   │ 8    │ 'success' │ 1       │
+│ 112     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 1    │ 'success' │ 1       │
+│ 113     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'success' │ 1       │
+│ 114     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'success' │ 1       │
+│ 115     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'success' │ 1       │
+│ 116     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 2   │ 9    │ 'success' │ 1       │
+│ 117     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 1    │ 'success' │ 1       │
+│ 118     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 3    │ 'success' │ 1       │
+│ 119     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 5    │ 'success' │ 1       │
+│ 120     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 7    │ 'success' │ 1       │
+│ 121     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 10   │ 'success' │ 1       │
+│ 122     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 12   │ 'success' │ 1       │
+│ 123     │ 'smart' │ 'v2'   │ 'dev'                     │ 2   │ 14   │ 'success' │ 1       │
+│ 124     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 1    │ 'success' │ 1       │
+│ 125     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 3    │ 'success' │ 1       │
+│ 126     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 5    │ 'success' │ 1       │
+│ 127     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 7    │ 'success' │ 1       │
+│ 128     │ 'smart' │ 'v2'   │ 'hold-out'                │ 2   │ 10   │ 'success' │ 1       │
+│ 129     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 2    │ 'success' │ 1       │
+│ 130     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 3    │ 'success' │ 1       │
+│ 131     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 5    │ 'success' │ 1       │
+│ 132     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 7    │ 'success' │ 1       │
+│ 133     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 8    │ 'success' │ 1       │
+│ 134     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 2   │ 10   │ 'success' │ 1       │
+│ 135     │ 'fast'  │ 'v1'   │ 'dev'                     │ 3   │ 15   │ 'success' │ 1       │
+│ 136     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 1    │ 'success' │ 1       │
+│ 137     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 3    │ 'success' │ 1       │
+│ 138     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 5    │ 'success' │ 1       │
+│ 139     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 7    │ 'success' │ 2       │
+│ 140     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 3   │ 9    │ 'success' │ 1       │
+│ 141     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'success' │ 1       │
+│ 142     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'success' │ 1       │
+│ 143     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 4    │ 'success' │ 1       │
+│ 144     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'success' │ 1       │
+│ 145     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'success' │ 1       │
+│ 146     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'success' │ 1       │
+│ 147     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'success' │ 1       │
+│ 148     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 2    │ 'success' │ 1       │
+│ 149     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 4    │ 'success' │ 1       │
+│ 150     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 6    │ 'success' │ 1       │
+│ 151     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 8    │ 'success' │ 1       │
+│ 152     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 10   │ 'success' │ 1       │
+│ 153     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 12   │ 'success' │ 1       │
+│ 154     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 13   │ 'success' │ 1       │
+│ 155     │ 'fast'  │ 'v2'   │ 'dev'                     │ 3   │ 15   │ 'success' │ 1       │
+│ 156     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 2    │ 'success' │ 1       │
+│ 157     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 4    │ 'success' │ 1       │
+│ 158     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 6    │ 'success' │ 1       │
+│ 159     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 8    │ 'success' │ 1       │
+│ 160     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 3   │ 10   │ 'success' │ 1       │
+│ 161     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 2    │ 'success' │ 1       │
+│ 162     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'success' │ 1       │
+│ 163     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 6    │ 'success' │ 1       │
+│ 164     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 8    │ 'success' │ 1       │
+│ 165     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'success' │ 1       │
+│ 166     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 1    │ 'success' │ 1       │
+│ 167     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 3    │ 'success' │ 1       │
+│ 168     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 5    │ 'success' │ 1       │
+│ 169     │ 'smart' │ 'v1'   │ 'hold-out'                │ 3   │ 8    │ 'success' │ 1       │
+│ 170     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'success' │ 1       │
+│ 171     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'success' │ 1       │
+│ 172     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'success' │ 1       │
+│ 173     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'success' │ 1       │
+│ 174     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'success' │ 1       │
+│ 175     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 1    │ 'success' │ 1       │
+│ 176     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 3    │ 'success' │ 1       │
+│ 177     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 5    │ 'success' │ 1       │
+│ 178     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 7    │ 'success' │ 1       │
+│ 179     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 10   │ 'success' │ 1       │
+│ 180     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 12   │ 'success' │ 1       │
+│ 181     │ 'smart' │ 'v2'   │ 'dev'                     │ 3   │ 14   │ 'success' │ 1       │
+│ 182     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 1    │ 'success' │ 1       │
+│ 183     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 3    │ 'success' │ 1       │
+│ 184     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 5    │ 'success' │ 1       │
+│ 185     │ 'smart' │ 'v2'   │ 'hold-out'                │ 3   │ 7    │ 'success' │ 1       │
+│ 186     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 1    │ 'success' │ 1       │
+│ 187     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 3    │ 'success' │ 1       │
+│ 188     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 5    │ 'success' │ 1       │
+│ 189     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 7    │ 'success' │ 1       │
+│ 190     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 9    │ 'success' │ 1       │
+│ 191     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 3   │ 10   │ 'success' │ 1       │
+│ 192     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 13   │ 'success' │ 1       │
+│ 193     │ 'fast'  │ 'v1'   │ 'dev'                     │ 4   │ 15   │ 'success' │ 2       │
+│ 194     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 1    │ 'success' │ 1       │
+│ 195     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 3    │ 'success' │ 1       │
+│ 196     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 5    │ 'success' │ 1       │
+│ 197     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 7    │ 'success' │ 1       │
+│ 198     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 4   │ 9    │ 'success' │ 1       │
+│ 199     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'success' │ 1       │
+│ 200     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'success' │ 1       │
+│ 201     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'success' │ 1       │
+│ 202     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'success' │ 1       │
+│ 203     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'success' │ 1       │
+│ 204     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'success' │ 1       │
+│ 205     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 2    │ 'success' │ 1       │
+│ 206     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 3    │ 'success' │ 1       │
+│ 207     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 5    │ 'success' │ 1       │
+│ 208     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 7    │ 'success' │ 1       │
+│ 209     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 9    │ 'success' │ 1       │
+│ 210     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 10   │ 'success' │ 1       │
+│ 211     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 12   │ 'success' │ 1       │
+│ 212     │ 'fast'  │ 'v2'   │ 'dev'                     │ 4   │ 14   │ 'success' │ 2       │
+│ 213     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 2    │ 'success' │ 1       │
+│ 214     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 4    │ 'success' │ 1       │
+│ 215     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 6    │ 'success' │ 1       │
+│ 216     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 8    │ 'success' │ 1       │
+│ 217     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 4   │ 10   │ 'success' │ 1       │
+│ 218     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 2    │ 'success' │ 1       │
+│ 219     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'success' │ 1       │
+│ 220     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'success' │ 1       │
+│ 221     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'success' │ 1       │
+│ 222     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'success' │ 2       │
+│ 223     │ 'smart' │ 'v1'   │ 'dev'                     │ 4   │ 15   │ 'success' │ 1       │
+│ 224     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 2    │ 'success' │ 1       │
+│ 225     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 4    │ 'success' │ 1       │
+│ 226     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 6    │ 'success' │ 1       │
+│ 227     │ 'smart' │ 'v1'   │ 'hold-out'                │ 4   │ 8    │ 'success' │ 1       │
+│ 228     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'success' │ 1       │
+│ 229     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 4    │ 'success' │ 1       │
+│ 230     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 6    │ 'success' │ 1       │
+│ 231     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 8    │ 'success' │ 1       │
+│ 232     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 4   │ 10   │ 'success' │ 1       │
+│ 233     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 2    │ 'success' │ 1       │
+│ 234     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 4    │ 'success' │ 1       │
+│ 235     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 6    │ 'success' │ 1       │
+│ 236     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 8    │ 'success' │ 1       │
+│ 237     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 11   │ 'success' │ 1       │
+│ 238     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 13   │ 'success' │ 1       │
+│ 239     │ 'smart' │ 'v2'   │ 'dev'                     │ 4   │ 15   │ 'success' │ 1       │
+│ 240     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 2    │ 'success' │ 1       │
+│ 241     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 4    │ 'success' │ 1       │
+│ 242     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 6    │ 'success' │ 1       │
+│ 243     │ 'smart' │ 'v2'   │ 'hold-out'                │ 4   │ 9    │ 'success' │ 1       │
+│ 244     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 1    │ 'success' │ 1       │
+│ 245     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 3    │ 'success' │ 1       │
+│ 246     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 5    │ 'success' │ 1       │
+│ 247     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 7    │ 'success' │ 1       │
+│ 248     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 4   │ 9    │ 'success' │ 1       │
+│ 249     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 13   │ 'success' │ 1       │
+│ 250     │ 'fast'  │ 'v1'   │ 'dev'                     │ 5   │ 15   │ 'success' │ 1       │
+│ 251     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 2    │ 'success' │ 1       │
+│ 252     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 4    │ 'success' │ 1       │
+│ 253     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 6    │ 'success' │ 1       │
+│ 254     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 7    │ 'success' │ 1       │
+│ 255     │ 'fast'  │ 'v1'   │ 'hold-out'                │ 5   │ 9    │ 'success' │ 1       │
+│ 256     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'success' │ 1       │
+│ 257     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'success' │ 1       │
+│ 258     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'success' │ 1       │
+│ 259     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'success' │ 1       │
+│ 260     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'success' │ 1       │
+│ 261     │ 'fast'  │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'success' │ 1       │
+│ 262     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 1    │ 'success' │ 1       │
+│ 263     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 3    │ 'success' │ 1       │
+│ 264     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 5    │ 'success' │ 1       │
+│ 265     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 7    │ 'success' │ 1       │
+│ 266     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 9    │ 'success' │ 1       │
+│ 267     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 11   │ 'success' │ 1       │
+│ 268     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 13   │ 'success' │ 1       │
+│ 269     │ 'fast'  │ 'v2'   │ 'dev'                     │ 5   │ 15   │ 'success' │ 1       │
+│ 270     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 2    │ 'success' │ 1       │
+│ 271     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 4    │ 'success' │ 1       │
+│ 272     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 6    │ 'success' │ 1       │
+│ 273     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 8    │ 'success' │ 1       │
+│ 274     │ 'fast'  │ 'v2'   │ 'hold-out'                │ 5   │ 10   │ 'success' │ 1       │
+│ 275     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'success' │ 1       │
+│ 276     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'success' │ 1       │
+│ 277     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'success' │ 1       │
+│ 278     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'success' │ 1       │
+│ 279     │ 'fast'  │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'success' │ 1       │
+│ 280     │ 'smart' │ 'v1'   │ 'dev'                     │ 5   │ 15   │ 'success' │ 1       │
+│ 281     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 2    │ 'success' │ 1       │
+│ 282     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 4    │ 'success' │ 1       │
+│ 283     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 6    │ 'success' │ 1       │
+│ 284     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 8    │ 'success' │ 1       │
+│ 285     │ 'smart' │ 'v1'   │ 'hold-out'                │ 5   │ 10   │ 'success' │ 1       │
+│ 286     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 2    │ 'success' │ 1       │
+│ 287     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 4    │ 'success' │ 1       │
+│ 288     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 6    │ 'success' │ 1       │
+│ 289     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 8    │ 'success' │ 1       │
+│ 290     │ 'smart' │ 'v1'   │ 'hold-out + dev few-shot' │ 5   │ 10   │ 'success' │ 1       │
+│ 291     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 2    │ 'success' │ 1       │
+│ 292     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 4    │ 'success' │ 1       │
+│ 293     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 6    │ 'success' │ 1       │
+│ 294     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 9    │ 'success' │ 1       │
+│ 295     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 12   │ 'success' │ 1       │
+│ 296     │ 'smart' │ 'v2'   │ 'dev'                     │ 5   │ 14   │ 'success' │ 1       │
+│ 297     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 1    │ 'success' │ 1       │
+│ 298     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 3    │ 'success' │ 1       │
+│ 299     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 6    │ 'success' │ 1       │
+│ 300     │ 'smart' │ 'v2'   │ 'hold-out'                │ 5   │ 8    │ 'success' │ 1       │
+│ 301     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 1    │ 'success' │ 1       │
+│ 302     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 3    │ 'success' │ 1       │
+│ 303     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 5    │ 'success' │ 1       │
+│ 304     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 7    │ 'success' │ 1       │
+│ 305     │ 'smart' │ 'v2'   │ 'hold-out + dev few-shot' │ 5   │ 9    │ 'success' │ 1       │
+└─────────┴─────────┴────────┴───────────────────────────┴─────┴──────┴───────────┴─────────┘

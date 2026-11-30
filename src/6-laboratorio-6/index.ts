@@ -14,12 +14,13 @@ async function main(): Promise<void> {
       model: await initChatModel(name, {
         modelProvider: "openai",
         apiKey,
+        maxRetries: 0,
         configuration: { baseURL, timeout: TIMEOUT_MS },
       }),
     })),
   );
 
-  await runEvaluation(modelsToEvaluate);
+  await runEvaluation(modelsToEvaluate, 5);
 }
 
 function getContext() {
