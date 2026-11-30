@@ -10,7 +10,8 @@ Seguramente me decantaría por uno de estos 2:
 - fast/v2 + dev few-shot (100% accuracy)
 
 Si con 80% hemos dicho que nos basta podríamos quedarnos con el "fast/v2" ya que usando "dev few-shot" estaríamos gastando como mínimo más tokens de entrada (los few-shot) para llegar el 100% accuracy.
-Descartamos modelo "smart" simplemente porque debe consumir más tokens de razonamiento (output tokens) y posiblemente tenga un precio diferente por tokens de entrada/salida.
+Descartamos modelo "smart" simplemente porque debe consumir más tokens de razonamiento (output tokens) y posiblemente tenga un precio diferente por tokens de entrada/salida y podemos conseguir la misma "accuracy".
+A nivel de tiempo de ejecución no es significativa la diferencia.
 
 2. Cuánto cambió el acierto entre la versión 1 y la versión 2 con el mismo modelo, y qué significa eso.
 
