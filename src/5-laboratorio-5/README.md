@@ -16,6 +16,12 @@ npm run practice-5
 - [invoicing.ts](./guardrails/invoicing.ts) (`invoicing`, before the agent): asks the `fast` model whether the request is about invoicing and ends the run with a polite refusal if not.
 - [financial-promise.ts](./guardrails/financial-promise.ts) (`financialPromise`, after the model): asks the `fast` model whether the response promises a refund, return or compensation and replaces it with a human-review notice if so.
 
+# Guardrails triggered screenshots
+
+- [redactedInput-guardrail.png](./deliverables/redactedInput-guardrail.png): `redactInput` replacing personal data in the user input.
+- [only-invoicing-guardrail.png](./deliverables/only-invoicing-guardrail.png): `invoicing` rejecting a request unrelated to invoicing.
+- [financialPromise-guardrail.png](./deliverables/financialPromise-guardrail.png): `financialPromise` replacing a refund/return/compensation promise with a human-review notice.
+
 # Extra info
 
 - [prompts.ts](./prompts.ts): the test prompts (`TEST_PROMPTS`). Each one has a name, the user message, the guardrails expected to act (`redactInput`, `invoicing`, `financialPromise`) and a short description of the expected result. They cover each stage separately and one prompt that triggers all of them.
