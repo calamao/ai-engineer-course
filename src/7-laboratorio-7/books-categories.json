@@ -1,0 +1,751 @@
+[
+  {
+    "fileName": "01-to-kill-a-mockingbird.txt",
+    "categories": [
+      "Fiction",
+      "Literary Fiction",
+      "Historical Fiction",
+      "Drama"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Social Justice",
+      "Legal Drama",
+      "Race Relations",
+      "Moral Philosophy",
+      "Southern Gothic",
+      "Family Drama",
+      "Political Commentary",
+      "Childhood Innocence",
+      "American South",
+      "Classic Literature",
+      "Courtroom Drama"
+    ]
+  },
+  {
+    "fileName": "02-1984.txt",
+    "categories": [
+      "Fiction",
+      "Science Fiction",
+      "Classic Literature",
+      "Political Fiction"
+    ],
+    "subcategories": [
+      "Dystopian",
+      "Totalitarianism",
+      "Surveillance State",
+      "Psychological Drama",
+      "Political Intrigue",
+      "Philosophical",
+      "Cautionary Tale",
+      "Propaganda",
+      "Rebellion",
+      "Social Commentary",
+      "Love Story",
+      "Psychological Thriller"
+    ]
+  },
+  {
+    "fileName": "03-the-great-gatsby.txt",
+    "categories": [
+      "Fiction",
+      "Classic Literature",
+      "Drama"
+    ],
+    "subcategories": [
+      "American Literature",
+      "Tragedy",
+      "Social Commentary",
+      "Romance",
+      "Jazz Age",
+      "Class Struggle",
+      "American Dream",
+      "Coming of Age",
+      "Philosophical",
+      "Historical Fiction",
+      "Modernist Literature"
+    ]
+  },
+  {
+    "fileName": "04-pride-and-prejudice.txt",
+    "categories": [
+      "Fiction",
+      "Romance",
+      "Classic Literature"
+    ],
+    "subcategories": [
+      "Regency Era",
+      "Social Commentary",
+      "Love Story",
+      "Marriage and Courtship",
+      "Class and Society",
+      "Character Study",
+      "Satire",
+      "Historical Fiction",
+      "Family Dynamics",
+      "Women's Literature"
+    ]
+  },
+  {
+    "fileName": "05-the-catcher-in-the-rye.txt",
+    "categories": [
+      "Fiction",
+      "Literary Fiction",
+      "Classic Literature"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Psychological Fiction",
+      "Bildungsroman",
+      "Adolescent Alienation",
+      "Mental Health",
+      "Social Critique",
+      "Philosophical",
+      "Stream of Consciousness",
+      "Loss of Innocence",
+      "Identity Crisis"
+    ]
+  },
+  {
+    "fileName": "06-dune.txt",
+    "categories": [
+      "Fiction",
+      "Science Fiction",
+      "Fantasy"
+    ],
+    "subcategories": [
+      "Space Opera",
+      "Political Intrigue",
+      "Coming of Age",
+      "Philosophical",
+      "Epic Adventure",
+      "Dystopian",
+      "Ecology",
+      "Messianism",
+      "World Building",
+      "Military Strategy",
+      "Power and Leadership",
+      "Prophecy",
+      "Survival",
+      "Social Structures",
+      "Religious Orders"
+    ]
+  },
+  {
+    "fileName": "07-lord-of-the-rings.txt",
+    "categories": [
+      "Fiction",
+      "Fantasy",
+      "Adventure",
+      "Classic Literature"
+    ],
+    "subcategories": [
+      "Epic Fantasy",
+      "High Fantasy",
+      "Quest Narrative",
+      "Heroic Journey",
+      "Good vs Evil",
+      "Friendship and Loyalty",
+      "Power and Corruption",
+      "Sacrifice and Courage",
+      "World Building",
+      "Mythopoeic Fiction",
+      "Fellowship and Teamwork",
+      "Moral Philosophy",
+      "Dark Lord Narrative",
+      "Coming of Age"
+    ]
+  },
+  {
+    "fileName": "08-jane-eyre.txt",
+    "categories": [
+      "Fiction",
+      "Classic Literature",
+      "Romance",
+      "Gothic Fiction"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Feminist Literature",
+      "Victorian Literature",
+      "Love Story",
+      "Social Class",
+      "Moral Philosophy",
+      "Psychological Drama",
+      "Orphan Narrative",
+      "Female Protagonist",
+      "Personal Independence",
+      "Dark Romance",
+      "19th Century Literature"
+    ]
+  },
+  {
+    "fileName": "09-the-hobbit.txt",
+    "categories": [
+      "Fiction",
+      "Fantasy",
+      "Adventure",
+      "Children's Literature"
+    ],
+    "subcategories": [
+      "Epic Fantasy",
+      "Quest Narrative",
+      "Coming of Age",
+      "Hero's Journey",
+      "High Fantasy",
+      "Classic Literature",
+      "Dragons and Mythical Creatures",
+      "Personal Transformation",
+      "Friendship and Loyalty",
+      "Greed and Corruption",
+      "World Building",
+      "Magic and Sorcery"
+    ]
+  },
+  {
+    "fileName": "10-the-shining.txt",
+    "categories": [
+      "Fiction",
+      "Horror",
+      "Thriller",
+      "Psychological Fiction"
+    ],
+    "subcategories": [
+      "Supernatural Horror",
+      "Psychological Horror",
+      "Gothic Fiction",
+      "Family Dysfunction",
+      "Addiction and Recovery",
+      "Mental Illness",
+      "Isolation",
+      "Paranormal",
+      "Haunted House",
+      "Cycle of Abuse",
+      "Psychological Deterioration",
+      "Supernatural Thriller",
+      "Coming of Age",
+      "Psychic Abilities",
+      "Atmospheric Horror"
+    ]
+  },
+  {
+    "fileName": "11-brave-new-world.txt",
+    "categories": [
+      "Fiction",
+      "Science Fiction",
+      "Classic Literature"
+    ],
+    "subcategories": [
+      "Dystopian",
+      "Philosophical",
+      "Political Satire",
+      "Social Commentary",
+      "Speculative Fiction",
+      "Psychological",
+      "Cautionary Tale",
+      "Anti-Utopian",
+      "Existential",
+      "Cultural Critique"
+    ]
+  },
+  {
+    "fileName": "12-moby-dick.txt",
+    "categories": [
+      "Fiction",
+      "Classic Literature",
+      "Adventure",
+      "American Literature"
+    ],
+    "subcategories": [
+      "Maritime Adventure",
+      "Philosophical",
+      "Psychological Drama",
+      "Obsession and Vengeance",
+      "Man vs. Nature",
+      "Epic Narrative",
+      "Symbolism",
+      "Human Ambition",
+      "Cultural Diversity and Acceptance",
+      "Survival",
+      "Moral Conflict",
+      "Existentialism",
+      "19th Century Literature",
+      "Sea Voyage",
+      "Character Study"
+    ]
+  },
+  {
+    "fileName": "13-the-handmaids-tale.txt",
+    "categories": [
+      "Fiction",
+      "Science Fiction",
+      "Dystopian Fiction",
+      "Literary Fiction",
+      "Political Fiction"
+    ],
+    "subcategories": [
+      "Feminist Literature",
+      "Speculative Fiction",
+      "Totalitarianism",
+      "Reproductive Rights",
+      "Women's Autonomy",
+      "Religious Extremism",
+      "Social Commentary",
+      "Psychological Narrative",
+      "Political Oppression",
+      "Identity and Resistance",
+      "Patriarchal Society",
+      "Survival",
+      "Memory and Trauma",
+      "Historical Allegory",
+      "Human Rights"
+    ]
+  },
+  {
+    "fileName": "14-the-odyssey.txt",
+    "categories": [
+      "Fiction",
+      "Poetry",
+      "Classic Literature",
+      "Ancient Literature"
+    ],
+    "subcategories": [
+      "Epic Poetry",
+      "Greek Mythology",
+      "Adventure",
+      "Hero's Journey",
+      "Quest Narrative",
+      "Mythology",
+      "Ancient Greek Literature",
+      "Homecoming",
+      "Perseverance",
+      "Loyalty",
+      "Cunning and Intelligence",
+      "Supernatural Elements",
+      "War Aftermath",
+      "Family and Reunion",
+      "Coming of Age",
+      "Philosophical"
+    ]
+  },
+  {
+    "fileName": "15-the-da-vinci-code.txt",
+    "categories": [
+      "Fiction",
+      "Thriller",
+      "Mystery",
+      "Adventure"
+    ],
+    "subcategories": [
+      "Conspiracy Thriller",
+      "Religious Mystery",
+      "Art History",
+      "Secret Societies",
+      "Puzzle Solving",
+      "Historical Fiction",
+      "Religious Controversy",
+      "Symbology",
+      "Cryptography",
+      "Chase and Pursuit",
+      "Political Intrigue",
+      "Cultural Phenomenon",
+      "Alternative History"
+    ]
+  },
+  {
+    "fileName": "16-the-name-of-the-wind.txt",
+    "categories": [
+      "Fiction",
+      "Fantasy",
+      "Adventure"
+    ],
+    "subcategories": [
+      "Epic Fantasy",
+      "Coming of Age",
+      "Magic Systems",
+      "Revenge Narrative",
+      "Mystery",
+      "Romance",
+      "Academic Setting",
+      "Worldbuilding",
+      "Frame Narrative",
+      "Orphan Protagonist",
+      "Unreliable Narrator",
+      "Series"
+    ]
+  },
+  {
+    "fileName": "17-the-kite-runner.txt",
+    "categories": [
+      "Fiction",
+      "Contemporary Fiction",
+      "Historical Fiction",
+      "Literary Fiction"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Redemption",
+      "Friendship",
+      "Betrayal",
+      "Cultural Identity",
+      "Diaspora Experience",
+      "War and Conflict",
+      "Political Upheaval",
+      "Family Drama",
+      "Guilt and Atonement",
+      "Class Differences",
+      "Middle Eastern Literature",
+      "Afghan Culture",
+      "Immigrant Experience",
+      "Trauma and Healing"
+    ]
+  },
+  {
+    "fileName": "18-anne-frank-diary.txt",
+    "categories": [
+      "Non-Fiction",
+      "Biography & Autobiography",
+      "History",
+      "Memoir & Diary"
+    ],
+    "subcategories": [
+      "Holocaust Literature",
+      "World War II",
+      "Coming of Age",
+      "Personal Journal",
+      "Jewish History",
+      "Wartime Experience",
+      "Adolescence",
+      "Survival",
+      "Human Rights",
+      "Political Persecution",
+      "Young Adult",
+      "Historical Document",
+      "Identity & Self-Discovery",
+      "Resilience & Hope"
+    ]
+  },
+  {
+    "fileName": "19-the-brothers-karamazov.txt",
+    "categories": [
+      "Fiction",
+      "Classic Literature",
+      "Literary Fiction",
+      "Drama"
+    ],
+    "subcategories": [
+      "Philosophical Fiction",
+      "Psychological Fiction",
+      "Spiritual Fiction",
+      "Murder Mystery",
+      "Family Drama",
+      "Russian Literature",
+      "19th Century Literature",
+      "Existentialism",
+      "Theodicy",
+      "Moral Philosophy",
+      "Faith and Doubt",
+      "Crime and Guilt",
+      "Redemption",
+      "Character Study"
+    ]
+  },
+  {
+    "fileName": "20-the-girl-with-the-dragon-tattoo.txt",
+    "categories": [
+      "Fiction",
+      "Crime",
+      "Thriller",
+      "Mystery"
+    ],
+    "subcategories": [
+      "Detective Fiction",
+      "Nordic Noir",
+      "Serial Killer",
+      "Social Commentary",
+      "Violence Against Women",
+      "Institutional Corruption",
+      "Investigative Journalism",
+      "Hacking and Cybercrime",
+      "Cold Case Investigation",
+      "Psychological Thriller",
+      "Political Intrigue",
+      "Female Protagonist",
+      "Family Secrets",
+      "Social Injustice",
+      "Contemporary Fiction"
+    ]
+  },
+  {
+    "fileName": "21-the-alchemist.txt",
+    "categories": [
+      "Fiction",
+      "Philosophical Fiction",
+      "Spiritual",
+      "Personal Development"
+    ],
+    "subcategories": [
+      "Adventure",
+      "Allegorical Fiction",
+      "Coming of Age",
+      "Self-Discovery",
+      "Inspirational",
+      "Metaphysical",
+      "Fable",
+      "Quest Narrative",
+      "Mysticism",
+      "Philosophical",
+      "Motivational",
+      "World Literature"
+    ]
+  },
+  {
+    "fileName": "22-sapiens.txt",
+    "categories": [
+      "Non-Fiction",
+      "History",
+      "Anthropology",
+      "Science",
+      "Philosophy"
+    ],
+    "subcategories": [
+      "Human Evolution",
+      "World History",
+      "Cultural History",
+      "Cognitive Science",
+      "Evolutionary Biology",
+      "Sociology",
+      "Economics",
+      "Political Philosophy",
+      "Futurism",
+      "Religious Studies",
+      "Archaeology",
+      "Behavioral Science",
+      "Environmental History",
+      "Technology and Society",
+      "Philosophical Inquiry",
+      "Popular Science",
+      "Big History",
+      "Civilization and Culture"
+    ]
+  },
+  {
+    "fileName": "23-the-midnight-library.txt",
+    "categories": [
+      "Fiction",
+      "Contemporary Fiction",
+      "Philosophical Fiction",
+      "Literary Fiction"
+    ],
+    "subcategories": [
+      "Philosophical Fable",
+      "Mental Health",
+      "Self-Discovery",
+      "Magical Realism",
+      "Existentialism",
+      "Parallel Lives",
+      "Regret and Redemption",
+      "Depression and Suicide",
+      "Meaning and Purpose",
+      "Self-Acceptance",
+      "Alternate Realities",
+      "Uplifting",
+      "Hopeful",
+      "Mortality",
+      "Personal Growth"
+    ]
+  },
+  {
+    "fileName": "24-the-seven-husbands.txt",
+    "categories": [
+      "Fiction",
+      "Historical Fiction",
+      "Romance",
+      "Contemporary Fiction",
+      "Literary Fiction"
+    ],
+    "subcategories": [
+      "LGBTQ+",
+      "Bisexuality",
+      "Female Protagonist",
+      "Hollywood",
+      "Celebrity Culture",
+      "Love Story",
+      "Mystery",
+      "Social Commentary",
+      "Women's Fiction",
+      "Coming of Age",
+      "Identity",
+      "Ambition",
+      "Authenticity",
+      "Power and Agency",
+      "Forbidden Love",
+      "Journalism",
+      "Frame Narrative",
+      "Immigrant Experience",
+      "1950s America",
+      "Female Empowerment",
+      "Sacrifice",
+      "Secrets and Revelations"
+    ]
+  },
+  {
+    "fileName": "25-the-maze-runner.txt",
+    "categories": [
+      "Fiction",
+      "Science Fiction",
+      "Young Adult",
+      "Dystopian",
+      "Thriller"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Survival Adventure",
+      "Mystery",
+      "Post-Apocalyptic",
+      "Action",
+      "Philosophical",
+      "Community and Leadership",
+      "Memory and Identity",
+      "Rebellion Against Authority",
+      "Series Opener",
+      "Biomechanical Creatures",
+      "Moral Dilemmas",
+      "Free Will and Autonomy",
+      "Dystopian Society"
+    ]
+  },
+  {
+    "fileName": "26-pursuit-of-happyness.txt",
+    "categories": [
+      "Non-Fiction",
+      "Biography & Memoir",
+      "Autobiography",
+      "Inspirational"
+    ],
+    "subcategories": [
+      "Rags to Riches",
+      "Poverty and Homelessness",
+      "Personal Resilience",
+      "Social Mobility",
+      "Father-Son Relationship",
+      "Financial Industry",
+      "Overcoming Adversity",
+      "American Dream",
+      "Social Inequality",
+      "Race and Racism",
+      "Entrepreneurship",
+      "Personal Development",
+      "Urban Struggles",
+      "Mental Health",
+      "Single Parenthood"
+    ]
+  },
+  {
+    "fileName": "27-the-crucible.txt",
+    "categories": [
+      "Fiction",
+      "Drama",
+      "Classic Literature",
+      "American Literature"
+    ],
+    "subcategories": [
+      "Historical Drama",
+      "Political Allegory",
+      "Moral Philosophy",
+      "Social Commentary",
+      "Tragedy",
+      "Persecution and Injustice",
+      "McCarthyism",
+      "Salem Witch Trials",
+      "Psychological Drama",
+      "Ethics and Integrity",
+      "Power and Corruption",
+      "Mass Hysteria",
+      "Legal and Judicial Critique",
+      "Scapegoating",
+      "Human Dignity"
+    ]
+  },
+  {
+    "fileName": "28-the-book-thief.txt",
+    "categories": [
+      "Fiction",
+      "Historical Fiction",
+      "Young Adult Fiction",
+      "Literary Fiction",
+      "War Fiction"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Holocaust",
+      "World War II",
+      "Nazi Germany",
+      "Survival",
+      "Resistance",
+      "Power of Literature",
+      "Friendship",
+      "Family Bonds",
+      "Trauma and Grief",
+      "Philosophical",
+      "Unconventional Narration",
+      "Human Resilience",
+      "Moral Complexity",
+      "Propaganda and Ideology",
+      "Loss and Redemption",
+      "Lyrical Prose",
+      "Death and Mortality"
+    ]
+  },
+  {
+    "fileName": "29-portrait-of-dorian-gray.txt",
+    "categories": [
+      "Fiction",
+      "Classic Literature",
+      "Gothic Fiction",
+      "Victorian Literature"
+    ],
+    "subcategories": [
+      "Philosophical",
+      "Psychological Fiction",
+      "Moral Allegory",
+      "Aestheticism",
+      "Faustian Bargain",
+      "Supernatural",
+      "Dark Fantasy",
+      "Hedonism",
+      "Corruption and Moral Decline",
+      "Queer Literature",
+      "Symbolism",
+      "Cautionary Tale",
+      "Beauty and Vanity",
+      "Soul and Conscience"
+    ]
+  },
+  {
+    "fileName": "30-the-hate-u-give.txt",
+    "categories": [
+      "Fiction",
+      "Young Adult",
+      "Contemporary Fiction",
+      "Social Commentary"
+    ],
+    "subcategories": [
+      "Coming of Age",
+      "Racial Justice",
+      "Police Brutality",
+      "Social Activism",
+      "Identity and Self-Discovery",
+      "Systemic Racism",
+      "Family Dynamics",
+      "Community and Belonging",
+      "Moral Dilemma",
+      "Political and Social Issues",
+      "Urban Fiction",
+      "Cultural Identity",
+      "Trauma and Resilience",
+      "African-American Experience",
+      "Dual Identity"
+    ]
+  }
+]

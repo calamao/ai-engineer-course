@@ -6,12 +6,17 @@
     "practice-3": "tsx src/3-laboratorio-3/index.ts",
     "practice-4": "tsx src/4-laboratorio-4/index.ts",
     "practice-5": "tsx src/5-laboratorio-5/index.ts",
-    "practice-6": "tsx src/6-laboratorio-6/index.ts"
+    "practice-6": "tsx src/6-laboratorio-6/index.ts",
+    "practice-7": "tsx src/7-laboratorio-7/index.ts",
+    "practice-7:search-books": "tsx src/7-laboratorio-7/search-books.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.92",
     "@anthropic-ai/sdk": "^1.14.0",
+    "@langchain/core": "^1.5.1",
     "@langchain/openai": "^1.8.5",
+    "@langchain/qdrant": "^1.0.3",
+    "@langchain/textsplitters": "^1.0.2",
     "ai": "^7.0.172",
     "dotenv": "^18.0.10",
     "langchain": "^1.6.8",
