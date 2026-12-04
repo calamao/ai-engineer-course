@@ -60,7 +60,7 @@ const docs = await splitter.createDocuments(allContents, allMetadata);
 
 // ---------------------------------------------------------------------------
 // 3. Modelo de embeddings
-//    Convierte cada texto en un vector de 1536 números que captura su significado
+//    Convierte cada texto en un vector de N números que captura su significado
 // ---------------------------------------------------------------------------
 const embeddings = new OpenAIEmbeddings({
   model: "embed",
