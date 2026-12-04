@@ -49,11 +49,47 @@ npm run practice-7:search-books
   3. Libros sobre misterio y crímenes
 - Muestra los 3 resultados más similares con puntuación de similitud
 
-**Ejemplo:**
+---
 
-```bash
-npm run practice-7:search-books
-```
+## Análisis
+
+[analisis.md](./analisis.md)
+
+---
+
+## Ejemplos de Búsqueda
+
+### Búsqueda 1: Aventura y Magia
+
+![Search 1 - Adventure and Magic](./deliverables/search-1.png)
+
+### Búsqueda 2: Temas Sociales y Distopía
+
+![Search 2 - Social Themes and Dystopia](./deliverables/search-2.png)
+
+### Búsqueda 3: Misterio
+
+![Search 3 - Mystery](./deliverables/search-3.png)
+
+### Búsqueda 4: Con Filtro de Categoría
+
+![Search 4 - With Category Filter](./deliverables/search-4-with-category.png)
+
+### Búsqueda 5: Búsqueda Personalizada
+
+![Search 5 - Custom Query](./deliverables/search-5.png)
+
+---
+
+## Qdrant Database
+
+### Colección de Vectores
+
+![Qdrant Collection](./deliverables/qdrant-collection.png)
+
+### Metadatos de Puntos
+
+![Qdrant Point Metadata](./deliverables/qdrant-point-metadata.png)
 
 ---
 
@@ -131,8 +167,7 @@ npm run practice-7:search-books -- --query "Crímenes sin resolver" --category "
 ├── search-books.ts             # Script para buscar documentos
 ├── books-categories.json       # Mapeo de archivos a categorías
 ├── data/                       # Carpeta con archivos .txt
-├── scripts/
-│   └── load-categories.ts      # Función para cargar categorías
+├── scripts/                    # Scripts usados durante el desarrollo (no son parte de la entrega)
 └── README.md                   # Este archivo
 ```
 
@@ -171,39 +206,3 @@ npm run practice-7:search-books -- --query "Crímenes sin resolver" --category "
 - Las búsquedas usan similitud de coseno para encontrar los documentos más relevantes
 - Se incluyen reintentos automáticos para manejar errores de conexión
 - Las categorías y subcategorías se almacenan como arrays de strings en los metadatos
-
----
-
-## Ejemplos de Búsqueda
-
-### Búsqueda 1: Aventura y Magia
-
-![Search 1 - Adventure and Magic](./deliverables/search-1.png)
-
-### Búsqueda 2: Temas Sociales y Distopía
-
-![Search 2 - Social Themes and Dystopia](./deliverables/search-2.png)
-
-### Búsqueda 3: Misterio
-
-![Search 3 - Mystery](./deliverables/search-3.png)
-
-### Búsqueda 4: Con Filtro de Categoría
-
-![Search 4 - With Category Filter](./deliverables/search-4-with-category.png)
-
-### Búsqueda 5: Búsqueda Personalizada
-
-![Search 5 - Custom Query](./deliverables/search-5.png)
-
----
-
-## Qdrant Database
-
-### Colección de Vectores
-
-![Qdrant Collection](./deliverables/qdrant-collection.png)
-
-### Metadatos de Puntos
-
-![Qdrant Point Metadata](./deliverables/qdrant-point-metadata.png)
