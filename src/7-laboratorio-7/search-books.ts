@@ -33,6 +33,32 @@ function parseArgs(): CLIArgs {
 }
 
 // ---------------------------------------------------------------------------
+// Build Qdrant filter for category search using MatchAny
+// ---------------------------------------------------------------------------
+function buildCategoryFilter(category: string): object {
+  // Using MatchAny from Qdrant docs: https://qdrant.tech/documentation/search/filtering/?q=MatchAny#match-any
+  // This checks if the stored array contains any of the given values
+  // Using lowercase fields for case-insensitive filtering
+  const categoryLower = category.toLowerCase();
+  return {
+    should: [
+      {
+        key: "metadata.categories",
+        match: {
+          any: [categoryLower],
+        },
+      },
+      {
+        key: "metadata.subcategories",
+        match: {
+          any: [categoryLower],
+        },
+      },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Conectar a la colección existente en Qdrant
 // ---------------------------------------------------------------------------
 const embeddings = new OpenAIEmbeddings({
@@ -64,33 +90,18 @@ async function searchBySimilarity(
   console.log("─".repeat(70));
 
   try {
-    // Search without filter to get more results, then filter in memory
-    // Qdrant's filter API with LangChain doesn't support filtering array elements,
-    // so we fetch more results and filter in memory instead
-    const results = await vectorStore.similaritySearchWithScore(query, numResults * 3);
+    // Build the filter object if category is provided
+    const filterObj = categoryFilter
+      ? buildCategoryFilter(categoryFilter)
+      : undefined;
+
+    const results = await vectorStore.similaritySearchWithScore(
+      query,
+      numResults,
+      filterObj,
+    );
 
     if (results.length === 0) {
-      console.log("❌ No se encontraron resultados similares");
-      return;
-    }
-
-    // Filter results by category if provided
-    const filteredResults = categoryFilter
-      ? results.filter(([doc]) => {
-          const categories = (doc.metadata.categories as string[]) || [];
-          const subcategories = (doc.metadata.subcategories as string[]) || [];
-          const allCats = [...categories, ...subcategories];
-
-          return allCats.some((cat) =>
-            cat.toLowerCase().includes(categoryFilter.toLowerCase()),
-          );
-        })
-      : results;
-
-    // Keep only the requested number of results
-    const finalResults = filteredResults.slice(0, numResults);
-
-    if (finalResults.length === 0) {
       console.log(
         categoryFilter
           ? `❌ No se encontraron resultados en la categoría "${categoryFilter}"`
@@ -99,14 +110,16 @@ async function searchBySimilarity(
       return;
     }
 
-    finalResults.forEach((result, index) => {
+    results.forEach((result, index) => {
       const [doc, score] = result;
       const similarity = (score * 100).toFixed(2);
       console.log(`\n📌 Resultado ${index + 1}`);
       console.log(`   Similitud: ${similarity}%`);
       console.log(`   Archivo: ${doc.metadata.source}`);
       if (doc.metadata.categories) {
-        console.log(`   Categorías: ${(doc.metadata.categories as string[]).join(", ")}`);
+        console.log(
+          `   Categorías: ${(doc.metadata.categories as string[]).join(", ")}`,
+        );
       }
       if (doc.metadata.subcategories) {
         console.log(

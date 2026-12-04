@@ -13,15 +13,22 @@ const url = "http://localhost:6333";
 const collectionName = "book_summaries";
 
 async function updateQdrantMetadata() {
-  console.log("📚 Starting to update Qdrant embeddings with category metadata\n");
+  console.log(
+    "📚 Starting to update Qdrant embeddings with category metadata\n",
+  );
 
   // Load the categories JSON
-  const categoriesPath = path.join(import.meta.dirname, "books-categories.json");
+  const categoriesPath = path.join(
+    import.meta.dirname,
+    "../books-categories.json",
+  );
   const categoriesData = JSON.parse(
     fs.readFileSync(categoriesPath, "utf-8"),
   ) as BookCategory[];
 
-  console.log(`✅ Loaded ${categoriesData.length} books from categories file\n`);
+  console.log(
+    `✅ Loaded ${categoriesData.length} books from categories file\n`,
+  );
 
   // Create a map of filename -> categories/subcategories for quick lookup
   const categoriesMap = new Map<string, BookCategory>();
@@ -48,7 +55,7 @@ async function updateQdrantMetadata() {
 
     // Get all points from the collection
     console.log(`📖 Fetching all points from collection: ${collectionName}`);
-    
+
     // Using scroll to get all points (more efficient than search)
     let allPoints: Array<any> = [];
     let nextOffset: string | number | null = null;
@@ -69,7 +76,10 @@ async function updateQdrantMetadata() {
 
       allPoints = [...allPoints, ...pointsResponse.points];
       const nextPageOffset = pointsResponse.next_page_offset;
-      nextOffset = typeof nextPageOffset === "string" || typeof nextPageOffset === "number" ? nextPageOffset : null;
+      nextOffset =
+        typeof nextPageOffset === "string" || typeof nextPageOffset === "number"
+          ? nextPageOffset
+          : null;
       hasMore = nextOffset !== null;
     }
 
@@ -98,7 +108,9 @@ async function updateQdrantMetadata() {
       const bookCategories = categoriesMap.get(source);
 
       if (!bookCategories) {
-        console.log(`⚠️  Skipped point ${point.id}: no categories found for ${source}`);
+        console.log(
+          `⚠️  Skipped point ${point.id}: no categories found for ${source}`,
+        );
         skippedCount++;
         continue;
       }
@@ -108,8 +120,10 @@ async function updateQdrantMetadata() {
         ...pointPayload,
         metadata: {
           ...(pointPayload.metadata as any),
-          categories: bookCategories.categories,
-          subcategories: bookCategories.subcategories,
+          categories: bookCategories.categories.map((cat) => cat.toLowerCase()),
+          subcategories: bookCategories.subcategories.map((subcat) =>
+            subcat.toLowerCase(),
+          ),
         },
       };
 

@@ -49,8 +49,12 @@ for (const file of files) {
   } = { source: file };
 
   if (bookCategories) {
-    metadata.categories = bookCategories.categories;
-    metadata.subcategories = bookCategories.subcategories;
+    metadata.categories = bookCategories.categories.map((cat) =>
+      cat.toLowerCase(),
+    );
+    metadata.subcategories = bookCategories.subcategories.map((subcat) =>
+      subcat.toLowerCase(),
+    );
   }
 
   allMetadata.push(metadata);

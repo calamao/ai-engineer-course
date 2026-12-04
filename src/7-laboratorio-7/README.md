@@ -198,11 +198,9 @@ npm run practice-7:search-books -- --query "Crímenes sin resolver" --category "
 
 ## Notas Técnicas
 
-- El filtrado de categoría se realiza en memoria después de obtener resultados de búsqueda
-  - Se obtienen 3x los resultados solicitados de Qdrant, luego se filtran por categoría
-  - Se intentó usar Qdrant's MatchAny filter según la documentación oficial, pero la integración con LangChain no procesó correctamente los filtros en arrays
-  - Por lo tanto, implementamos el filtrado en memoria como solución alternativa funcional
+- El filtrado de categoría se realiza usando Qdrant's MatchAny filter a nivel de base de datos
 - Los embeddings se generan con modelo `embed` de OpenAI (1024 dimensiones)
 - Las búsquedas usan similitud de coseno para encontrar los documentos más relevantes
 - Se incluyen reintentos automáticos para manejar errores de conexión
 - Las categorías y subcategorías se almacenan como arrays de strings en los metadatos
+
