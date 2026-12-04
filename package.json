@@ -8,7 +8,8 @@
     "practice-5": "tsx src/5-laboratorio-5/index.ts",
     "practice-6": "tsx src/6-laboratorio-6/index.ts",
     "practice-7": "tsx src/7-laboratorio-7/index.ts",
-    "practice-7:search-books": "tsx src/7-laboratorio-7/search-books.ts"
+    "practice-7:search-books": "tsx src/7-laboratorio-7/search-books.ts",
+    "practice-8": "tsx src/8-laboratorio-8/index.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.92",
