@@ -32,7 +32,6 @@ async function updateQdrantMetadata() {
   // Initialize Qdrant client
   const client = new QdrantClient({
     url,
-    prefer_grpc: false,
   });
 
   try {
@@ -60,7 +59,7 @@ async function updateQdrantMetadata() {
         offset: nextOffset,
         limit: 100,
         with_payload: true,
-        with_vectors: false,
+        with_vector: false,
       });
 
       if (!pointsResponse.points || pointsResponse.points.length === 0) {
@@ -69,8 +68,9 @@ async function updateQdrantMetadata() {
       }
 
       allPoints = [...allPoints, ...pointsResponse.points];
-      nextOffset = pointsResponse.next_page_offset;
-      hasMore = nextOffset !== null && nextOffset !== undefined;
+      const nextPageOffset = pointsResponse.next_page_offset;
+      nextOffset = typeof nextPageOffset === "string" || typeof nextPageOffset === "number" ? nextPageOffset : null;
+      hasMore = nextOffset !== null;
     }
 
     console.log(`✅ Found ${allPoints.length} points in Qdrant\n`);
