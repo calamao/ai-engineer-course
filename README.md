@@ -1,5 +1,9 @@
 # AI Engineer Course
 
+## Practice 1
+
+See the [Practice 1 README](src/1-intro-first-contact/README.md) for setup and usage instructions.
+
 ## Practice 2 (mini-app)
 
 See the [mini-app README](src/2-mini-app/README.md) for setup and usage instructions.
@@ -22,4 +26,4 @@ See the [Practice 6 README](src/6-laboratorio-6/README.md) for setup and impleme
 
 ## Practice 7
 
-See the [Practice 6 README](src/7-laboratorio-7/README.md) for setup and implementation details.
+See the [Practice 7 README](src/7-laboratorio-7/README.md) for setup and implementation details.

@@ -12,5 +12,10 @@ npm run practice-6
 
 # Screenshots
 
-[Single run combinations](./deliverables/single-run-combinations.png)
-[5 runs combinations](./deliverables/5-runs-combinations.png)
+Single run combinations:
+
+![Single run combinations](./deliverables/single-run-combinations.png)
+
+5 runs combinations:
+
+![5 runs combinations](./deliverables/5-runs-combinations.png)

@@ -18,9 +18,17 @@ npm run practice-5
 
 # Guardrails triggered screenshots
 
-- [redactedInput-guardrail.png](./deliverables/redactedInput-guardrail.png): `redactInput` replacing personal data in the user input.
-- [only-invoicing-guardrail.png](./deliverables/only-invoicing-guardrail.png): `invoicing` rejecting a request unrelated to invoicing.
-- [financialPromise-guardrail.png](./deliverables/financialPromise-guardrail.png): `financialPromise` replacing a refund/return/compensation promise with a human-review notice.
+- redactInput guardrail - replacing personal data in the user input:
+
+  ![redactedInput guardrail](./deliverables/redactedInput-guardrail.png)
+
+- invoicing guardrail - rejecting a request unrelated to invoicing:
+
+  ![only-invoicing guardrail](./deliverables/only-invoicing-guardrail.png)
+
+- financialPromise guardrail - replacing a refund/return/compensation promise with a human-review notice:
+
+  ![financialPromise guardrail](./deliverables/financialPromise-guardrail.png)
 
 # Extra info
 

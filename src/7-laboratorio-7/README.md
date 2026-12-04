@@ -165,8 +165,45 @@ npm run practice-7:search-books -- --query "Crímenes sin resolver" --category "
 
 - El filtrado de categoría se realiza en memoria después de obtener resultados de búsqueda
   - Se obtienen 3x los resultados solicitados de Qdrant, luego se filtran por categoría
-  - Se intenta usar la API de filtros de Qdrant pero no encontramos una forma eficaz de filtrar elementos individuales dentro de arrays de strings, así que se implementó el filtrado en memoria como solución alternativa
+  - Se intentó usar Qdrant's MatchAny filter según la documentación oficial, pero la integración con LangChain no procesó correctamente los filtros en arrays
+  - Por lo tanto, implementamos el filtrado en memoria como solución alternativa funcional
 - Los embeddings se generan con modelo `embed` de OpenAI (1024 dimensiones)
 - Las búsquedas usan similitud de coseno para encontrar los documentos más relevantes
 - Se incluyen reintentos automáticos para manejar errores de conexión
 - Las categorías y subcategorías se almacenan como arrays de strings en los metadatos
+
+---
+
+## Ejemplos de Búsqueda
+
+### Búsqueda 1: Aventura y Magia
+
+![Search 1 - Adventure and Magic](./deliverables/search-1.png)
+
+### Búsqueda 2: Temas Sociales y Distopía
+
+![Search 2 - Social Themes and Dystopia](./deliverables/search-2.png)
+
+### Búsqueda 3: Misterio
+
+![Search 3 - Mystery](./deliverables/search-3.png)
+
+### Búsqueda 4: Con Filtro de Categoría
+
+![Search 4 - With Category Filter](./deliverables/search-4-with-category.png)
+
+### Búsqueda 5: Búsqueda Personalizada
+
+![Search 5 - Custom Query](./deliverables/search-5.png)
+
+---
+
+## Qdrant Database
+
+### Colección de Vectores
+
+![Qdrant Collection](./deliverables/qdrant-collection.png)
+
+### Metadatos de Puntos
+
+![Qdrant Point Metadata](./deliverables/qdrant-point-metadata.png)

@@ -32,7 +32,6 @@ function parseArgs(): CLIArgs {
   return args;
 }
 
-
 // ---------------------------------------------------------------------------
 // Conectar a la colección existente en Qdrant
 // ---------------------------------------------------------------------------
@@ -66,7 +65,8 @@ async function searchBySimilarity(
 
   try {
     // Search without filter to get more results, then filter in memory
-    // This is more efficient than trying to use Qdrant's filter API for arrays
+    // Qdrant's filter API with LangChain doesn't support filtering array elements,
+    // so we fetch more results and filter in memory instead
     const results = await vectorStore.similaritySearchWithScore(query, numResults * 3);
 
     if (results.length === 0) {

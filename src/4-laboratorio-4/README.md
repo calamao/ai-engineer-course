@@ -47,6 +47,14 @@ The application chooses a logical model from `config.json`, and falls back to th
 
 # Run screenshots
 
-- [Fast result](./deliverables/result-curso-fast.png)
-- [Chaos result](./deliverables/result-curso-chaos.png)
-- [Fallback after chaos error](./deliverables/fallback-after-chaos-error-result-curso_anthropic.png)
+- Fast result:
+
+  ![Fast result](./deliverables/result-curso-fast.png)
+
+- Chaos result:
+
+  ![Chaos result](./deliverables/result-curso-chaos.png)
+
+- Fallback after chaos error:
+
+  ![Fallback after chaos error](./deliverables/fallback-after-chaos-error-result-curso_anthropic.png)
