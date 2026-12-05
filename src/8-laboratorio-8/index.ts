@@ -2,6 +2,7 @@ import "dotenv/config";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { runHnswExperiment } from "./hnsw-experiment.ts";
 import { ingest } from "./ingest.ts";
+import { runMmrExperiment } from "./mmr-experiment.ts";
 import { getParameters } from "./parameters.ts";
 import { collectionName, createEmbeddings, url } from "./qdrant.ts";
 import { queries } from "./queries.ts";
@@ -22,6 +23,10 @@ async function main(): Promise<void> {
   });
   if (parameters.ann) {
     await runHnswExperiment(queries, store);
+    return;
+  }
+  if (parameters.mmr) {
+    await runMmrExperiment(QUERY_1, store);
     return;
   }
   const { elapsedMs, matches } = await search(QUERY_1, store, true);

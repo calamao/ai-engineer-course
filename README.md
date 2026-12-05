@@ -41,9 +41,16 @@ Run `npm run practice-8 -- --ann` to compare HNSW combinations against the
 exact top five for the 20 queries in `src/8-laboratorio-8/queries.ts`. Query
 embeddings and exact results are computed once and reused across configurations.
 Each query is warmed up and measured three times per configuration; the table
-reports mean Qdrant latency (excluding embedding and index construction) and
-mean recall@5 against exact point IDs across all queries and measurements.
+reports mean Qdrant latency for ANN and mean recall@5 against exact point IDs
+across all queries and measurements. The mean exact full-scan latency is shown
+after the table. Latencies exclude embedding and index construction.
 The experiment updates the existing collection's `indexing_threshold` and
 `full_scan_threshold` to 10 KB, waits for each index rebuild, and restores the
 original `m` and `ef_construct` afterward. It does not re-ingest data. Avoid
 changing or querying the collection concurrently while benchmarking.
+
+Run `npm run practice-8 -- --mmr` to compare MMR diversity values 0, 0.5 and 1
+for the first query. Qdrant selects five results from 50 exact nearest
+candidates; the output shows their cosine similarity to the query and recall@5
+against the five exact nearest points. Higher diversity favors less redundant
+results and can reduce recall.

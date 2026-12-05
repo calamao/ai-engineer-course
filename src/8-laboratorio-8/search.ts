@@ -7,6 +7,20 @@ const payloadSchema = z.object({
   metadata: z.object({ id: z.number() }),
 });
 
+export function mapSearchResult(
+  point: Awaited<
+    ReturnType<QdrantVectorStore["client"]["query"]>
+  >["points"][number],
+) {
+  const payload = payloadSchema.parse(point.payload);
+  return {
+    pointId: point.id,
+    id: payload.metadata.id,
+    text: payload.content,
+    similarity: point.score,
+  };
+}
+
 export async function search(
   query: string,
   store: QdrantVectorStore,
@@ -42,15 +56,7 @@ export async function searchVector(
   });
   const elapsedMs = performance.now() - start;
 
-  const matches = response.points.map((point) => {
-    const payload = payloadSchema.parse(point.payload);
-    return {
-      pointId: point.id,
-      id: payload.metadata.id,
-      text: payload.content,
-      similarity: point.score,
-    };
-  });
+  const matches = response.points.map(mapSearchResult);
 
   return { elapsedMs, matches };
 }

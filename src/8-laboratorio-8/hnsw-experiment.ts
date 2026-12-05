@@ -59,14 +59,11 @@ export async function runHnswExperiment(
     m: number;
     ef_construct: number;
     hnsw_ef: number;
-    latency: string;
+    ann_ms: string;
     recall: string;
   }[] = [];
 
-  console.log(
-    `Tiempo medio KNN exacto (${queries.length} consultas): ${(exactTotalMs / (queries.length * repetitions)).toFixed(2)} ms`,
-  );
-
+  const fullScanMs = (exactTotalMs / (queries.length * repetitions)).toFixed(2);
   try {
     for (const config of indexConfigs) {
       await prepareHnswIndex(store, config);
@@ -93,13 +90,16 @@ export async function runHnswExperiment(
         rows.push({
           ...config,
           hnsw_ef: hnswEf,
-          latency: (totalMs / measurements).toFixed(2),
+          ann_ms: (totalMs / measurements).toFixed(2),
           recall: `${((totalRecall / measurements) * 100).toFixed(1)}%`,
         });
       }
     }
     console.log("\nComparación (latencia media en ms y recall@5):");
     console.table(rows);
+    console.log(
+      `Tiempo medio KNN exacto (full scan, ${queries.length} consultas): ${fullScanMs} ms`,
+    );
   } finally {
     await prepareHnswIndex(store, originalConfig);
     console.log("Configuración HNSW original restaurada.");
