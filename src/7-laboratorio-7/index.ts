@@ -4,7 +4,7 @@ import path from "node:path";
 import { OpenAIEmbeddings } from "@langchain/openai";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import { retryWithBackoff } from "./retry-utils.js";
+import { retryWithBackoff } from "../common/tools/retry-utils.ts";
 import { loadCategories } from "./scripts/load-categories.ts";
 
 const url = "http://localhost:6333";
