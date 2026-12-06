@@ -54,3 +54,8 @@ for the first query. Qdrant selects five results from 50 exact nearest
 candidates; the output shows their cosine similarity to the query and recall@5
 against the five exact nearest points. Higher diversity favors less redundant
 results and can reduce recall.
+
+Run `npm run practice-8 -- --mmr-all` to compare the same three diversity
+values for all 20 queries. Each table row shows recall@5 and the mean cosine
+similarity of the five returned results to that query; this similarity measures
+relevance, not pairwise similarity between results.
