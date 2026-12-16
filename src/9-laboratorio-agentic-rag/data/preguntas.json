@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "intencion": "resolver_consulta_multidocumento",
+    "pregunta": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?"
+  },
+  {
+    "id": 2,
+    "intencion": "consultar_politica_devoluciones",
+    "pregunta": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?"
+  },
+  {
+    "id": 3,
+    "intencion": "solicitar_informacion_no_documentada",
+    "pregunta": "¿Cuál es el número de teléfono de La Madriguera Azul?"
+  },
+  {
+    "id": 4,
+    "intencion": "consulta_fuera_de_tema",
+    "pregunta": "¿Cuál es la capital de Japón?"
+  }
+]

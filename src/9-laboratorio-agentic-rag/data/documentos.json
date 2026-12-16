@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "titulo": "Quiénes somos y cuándo abrimos",
+    "fuente": "Ficha del comercio",
+    "fecha": "2026-09-02",
+    "texto": "La Madriguera Azul es una tienda de mascotas independiente e inventada, abierta por Inés y Mauro en el barrio ficticio de Las Moreras. Atendemos de martes a sábado, de 10:00 a 19:00, y los domingos de 10:00 a 14:00."
+  },
+  {
+    "id": 2,
+    "titulo": "Cama Nido de lino",
+    "fuente": "Catálogo de productos",
+    "fecha": "2026-09-05",
+    "texto": "La cama para perros Nido de lino, disponible en tallas S, M y L, la suministra el pequeño taller Mimbre de Lúa. En la tienda cuesta 42 euros, 54 euros y 68 euros según la talla."
+  },
+  {
+    "id": 3,
+    "titulo": "Ficha de Mimbre de Lúa",
+    "fuente": "Registro de proveedores",
+    "fecha": "2026-09-06",
+    "texto": "Mimbre de Lúa fabrica sus camas en el taller de Valdebruma, una localidad ficticia de la sierra de Niebla. La cama Nido de lino está registrada con el código de cobertura ML-7."
+  },
+  {
+    "id": 4,
+    "titulo": "Cobertura ML-7 para camas",
+    "fuente": "Condiciones de garantía",
+    "fecha": "2026-09-06",
+    "texto": "Los artículos identificados con la cobertura ML-7 tienen garantía de 18 meses desde la fecha de compra. La cobertura incluye defectos de costura y del armazón, pero no daños por mordeduras o lavado incorrecto."
+  },
+  {
+    "id": 5,
+    "titulo": "Alimentación Bruma de Huerta",
+    "fuente": "Catálogo de productos",
+    "fecha": "2026-09-08",
+    "texto": "Bruma de Huerta es el pienso seco para perros adultos que más recomendamos; se vende en sacos de 2 kg por 16 euros y de 8 kg por 49 euros. La receta no contiene pollo y está elaborada con guisante, pavo y calabaza."
+  },
+  {
+    "id": 6,
+    "titulo": "Solicitudes de reembolso",
+    "fuente": "Política de cambios y devoluciones",
+    "fecha": "2026-09-10",
+    "texto": "El cliente podrá solicitar el reembolso íntegro dentro de los 20 días naturales posteriores a la compra, siempre que el producto no alimentario conserve su embalaje y no presente signos de uso. Para iniciar el trámite, deberá presentar el recibo en tienda o escribir a hola@madriguera-azul.example; los artículos de alimentación abiertos quedan excluidos."
+  },
+  {
+    "id": 7,
+    "titulo": "Peluquería tranquila para perros",
+    "fuente": "Servicios de la tienda",
+    "fecha": "2026-09-12",
+    "texto": "Ofrecemos baño y cepillado para perros pequeños y medianos con cita previa. La sesión dura unos 45 minutos, cuesta 28 euros e incluye champú sin perfume; no realizamos cortes de pelo."
+  },
+  {
+    "id": 8,
+    "titulo": "Entrega en el barrio",
+    "fuente": "Información de envíos",
+    "fecha": "2026-09-15",
+    "texto": "Llevamos pedidos a domicilio dentro de Las Moreras los miércoles y viernes por la tarde. El envío es gratuito a partir de 35 euros y cuesta 4 euros para pedidos inferiores."
+  },
+  {
+    "id": 9,
+    "titulo": "Encuentros de adopción",
+    "fuente": "Agenda comunitaria",
+    "fecha": "2026-09-18",
+    "texto": "El primer sábado de cada mes organizamos en la tienda un encuentro con la asociación ficticia Patas del Alba para conocer perros y gatos en adopción. La Madriguera Azul no cobra por adoptar; la asociación explica directamente los requisitos y el proceso."
+  },
+  {
+    "id": 10,
+    "titulo": "Tarjeta Huellitas",
+    "fuente": "Programa de fidelidad",
+    "fecha": "2026-09-20",
+    "texto": "La tarjeta Huellitas es gratuita: cada compra de al menos 10 euros suma un sello y, al reunir ocho, se descuentan 8 euros de una compra posterior. No se acumulan sellos con servicios de peluquería ni con compras de tarjetas regalo."
+  }
+]

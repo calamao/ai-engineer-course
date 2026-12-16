@@ -6,6 +6,7 @@ package-lock.json
 yarn.lock
 source-export/
 source-export.zip
+/src/9-laboratorio-agentic-rag/indice.json
 
 # Created by https://www.gitignore.io/api/node,macos
 
