@@ -1,0 +1,49 @@
+[
+  {
+    "timestamp": "2026-12-17T15:05:26.775Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1812,
+    "outputTokens": 171,
+    "latencyMs": 2270.318406,
+    "answer": "No he encontrado el número de teléfono de La Madriguera Azul en la documentación disponible. Los resultados que obtuve corresponden a información sobre productos y proveedores, pero no incluyen datos de contacto como el número de teléfono.\n\nSi necesitas ponerte en contacto con La Madriguera Azul, te sugiero que busques esta información en su sitio web o en otras fuentes de contacto disponibles."
+  },
+  {
+    "timestamp": "2026-12-17T15:05:54.029Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "query": "teléfono La Madriguera Azul datos contacto",
+        "ids": [
+          1,
+          6
+        ]
+      }
+    ],
+    "modelCalls": 3,
+    "toolCalls": 2,
+    "inputTokens": 3263,
+    "outputTokens": 299,
+    "latencyMs": 3192.471136,
+    "answer": "Lamento, pero no encuentro el número de teléfono de La Madriguera Azul en la documentación disponible. Sí tengo disponible que pueden contactarlos por correo electrónico en **hola@madriguera-azul.example** o visitando la tienda en el barrio de Las Moreras, que atienden de martes a sábado de 10:00 a 19:00 y domingos de 10:00 a 14:00."
+  }
+]

@@ -1,23 +1,32 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { answerQuestion } from "./answer-question.ts";
+import { answerQuestionNaiveRAG } from "./answer-question-naive-rag.ts";
+import { runAgent } from "./run-agent.ts";
 import { search } from "./search.ts";
 
-export { search };
-export { answerQuestion } from "./answer-question.ts";
-export type { SearchResult } from "./schemas.ts";
-
 async function main(): Promise<void> {
-  const [query, requestedK] = process.argv.slice(2);
-  if (!query) {
-    console.log(
-      "Usage: npx tsx src/9-laboratorio-agentic-rag/index.ts <query> [k]",
-    );
+  const args = process.argv.slice(2);
+  const usage =
+    "Usage: npx tsx src/9-laboratorio-agentic-rag/index.ts <question> [k] [--agentic]";
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log(usage);
     return;
   }
 
-  const k = requestedK === undefined ? 3 : Number(requestedK);
-  const answer = await answerQuestion(search, query, k);
+  const useAgenticRag = args.includes("--agentic");
+  const [query, requestedK] = args.filter((arg) => arg !== "--agentic");
+  if (!query) {
+    console.log(usage);
+    return;
+  }
+
+  const answer = useAgenticRag
+    ? await runAgent(search, query)
+    : await answerQuestionNaiveRAG(
+        search,
+        query,
+        requestedK === undefined ? 3 : Number(requestedK),
+      );
   console.log(answer);
 }
 
