@@ -1,0 +1,397 @@
+[
+  {
+    "timestamp": "2026-12-17T15:05:26.775Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1812,
+    "outputTokens": 171,
+    "latencyMs": 2270.318406,
+    "answer": "No he encontrado el número de teléfono de La Madriguera Azul en la documentación disponible. Los resultados que obtuve corresponden a información sobre productos y proveedores, pero no incluyen datos de contacto como el número de teléfono.\n\nSi necesitas ponerte en contacto con La Madriguera Azul, te sugiero que busques esta información en su sitio web o en otras fuentes de contacto disponibles.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:05:54.029Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "query": "teléfono La Madriguera Azul datos contacto",
+        "ids": [
+          1,
+          6
+        ]
+      }
+    ],
+    "modelCalls": 3,
+    "toolCalls": 2,
+    "inputTokens": 3263,
+    "outputTokens": 299,
+    "latencyMs": 3192.471136,
+    "answer": "Lamento, pero no encuentro el número de teléfono de La Madriguera Azul en la documentación disponible. Sí tengo disponible que pueden contactarlos por correo electrónico en **hola@madriguera-azul.example** o visitando la tienda en el barrio de Las Moreras, que atienden de martes a sábado de 10:00 a 19:00 y domingos de 10:00 a 14:00.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:16:57.028Z",
+    "question": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+    "intention": null,
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+        "ids": [
+          3,
+          2,
+          4
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 451,
+    "outputTokens": 153,
+    "latencyMs": 1830.4426359999998,
+    "answer": "Basándome en la información del contexto proporcionado:\n\n**Suministrador:** La cama Nido de lino la suministra **Mimbre de Lúa**, un pequeño taller.\n\n**Localidad de fabricación:** Se fabrica en **Valdebruma**, una localidad ficticia de la sierra de Niebla.\n\n**Duración de la garantía:** La garantía tiene una duración de **18 meses desde la fecha de compra**. Esta cobertura incluye defectos de costura y del armazón, pero no cubre daños por mordeduras o lavado incorrecto.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:16:58.867Z",
+    "question": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "cama Nido de lino suministrador fabricante garantía",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1845,
+    "outputTokens": 201,
+    "latencyMs": 2196.5501029999996,
+    "answer": "Según la documentación de La Madriguera Azul, puedo responder lo siguiente:\n\n- **Suministrador**: El pequeño taller **Mimbre de Lúa**\n- **Localidad de fabricación**: Se fabrica en **Valdebruma**, una localidad ficticia de la sierra de Niebla\n\nSin embargo, respecto a la **duración de la garantía**, la información disponible en la documentación no especifica este dato. No puedo proporcionarte esa información basándome en los datos disponibles.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:01.065Z",
+    "question": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+    "intention": null,
+    "system": "naive",
+    "searches": [
+      {
+        "query": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+        "ids": [
+          6,
+          4,
+          8
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 487,
+    "outputTokens": 246,
+    "latencyMs": 1893.683989,
+    "answer": "# Política de Reembolsos\n\nSí, devolvemos el dinero si no te convence tu compra. Aquí están las condiciones:\n\n## Plazo\nTienes **20 días naturales** desde la compra para solicitar el reembolso íntegro.\n\n## Condiciones que debes cumplir\n\n**Para productos no alimentarios:**\n- El producto debe conservar su embalaje original\n- No debe presentar signos de uso\n\n**Para productos alimentarios:**\n- Los artículos alimentarios abiertos **no se pueden devolver**\n\n## Cómo iniciar el trámite\n\nPuedes hacerlo de dos formas:\n1. Presentando el recibo **en tienda**\n2. Escribiendo a **hola@madriguera-azul.example**\n\nTen en cuenta que esta política se aplica a devoluciones por no satisfacción. Si tu producto tiene un defecto de fabricación, podría estar cubierto por garantía según el tipo de artículo.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:02.961Z",
+    "question": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "devolución reembolso dinero condiciones plazo",
+        "ids": [
+          6,
+          4
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1899,
+    "outputTokens": 282,
+    "latencyMs": 2415.0523060000005,
+    "answer": "Según la documentación de La Madriguera Azul, tengo buenas noticias para ti:\n\n**Plazo para solicitar reembolso:**\nTienes **20 días naturales** posteriores a la compra.\n\n**Condiciones que debes cumplir:**\n- **Para productos no alimentarios:** El producto debe conservar su embalaje original y no presentar signos de uso.\n- **Para productos alimentarios:** Los artículos alimentarios abiertos quedan excluidos de la devolución.\n\n**Cómo solicitar el reembolso:**\n- Presenta el recibo en tienda, o\n- Escribe a hola@madriguera-azul.example\n\nEs importante que mantengas el producto en las mismas condiciones en que lo recibiste (embalaje intacto, sin usar) para que el reembolso sea válido.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:05.378Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": null,
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+        "ids": [
+          1,
+          6,
+          9
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 505,
+    "outputTokens": 95,
+    "latencyMs": 987.3192030000009,
+    "answer": "No puedo proporcionar el número de teléfono de La Madriguera Azul porque esta información no aparece en el contexto proporcionado.\n\nEl contexto contiene detalles sobre los horarios de atención, el correo electrónico (hola@madriguera-azul.example) y otras características de la tienda, pero no incluye un número de teléfono.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:06.367Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1812,
+    "outputTokens": 140,
+    "latencyMs": 1660.8958039999998,
+    "answer": "Lo siento, la búsqueda no ha devuelto información sobre el número de teléfono de La Madriguera Azul. La documentación disponible no contiene ese dato de contacto. \n\n¿Hay algo más en lo que pueda ayudarte sobre La Madriguera Azul?",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:08.030Z",
+    "question": "¿Cuál es la capital de Japón?",
+    "intention": null,
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Cuál es la capital de Japón?",
+        "ids": [
+          2,
+          9,
+          5
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 440,
+    "outputTokens": 96,
+    "latencyMs": 1149.7446029999992,
+    "answer": "No puedo responder a tu pregunta sobre la capital de Japón basándome en el contexto proporcionado.\n\nEl contexto contiene únicamente información sobre productos para mascotas (una cama para perros, encuentros de adopción y pienso para perros) de una tienda llamada La Madriguera Azul. No incluye datos geográficos ni información sobre Japón.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-17T15:17:09.182Z",
+    "question": "¿Cuál es la capital de Japón?",
+    "intention": null,
+    "system": "agentic",
+    "searches": [],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 754,
+    "outputTokens": 75,
+    "latencyMs": 778.271702,
+    "answer": "La capital de Japón es **Tokio**. \n\nEsta es una pregunta de conocimiento general y no requiere búsqueda en la documentación de La Madriguera Azul. ¿Hay algo relacionado con La Madriguera Azul en lo que pueda ayudarte?",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:01.779Z",
+    "question": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+    "intention": "resolver_consulta_multidocumento",
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+        "ids": [
+          3,
+          2,
+          4
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 451,
+    "outputTokens": 152,
+    "latencyMs": 2485.144632,
+    "answer": "Basándome en la información del contexto proporcionado:\n\n**Suministrador:** La cama Nido de lino es suministrada por **Mimbre de Lúa**, un pequeño taller.\n\n**Localidad de fabricación:** Se fabrica en **Valdebruma**, una localidad de la sierra de Niebla.\n\n**Duración de la garantía:** La garantía tiene una duración de **18 meses** desde la fecha de compra. Esta cobertura incluye defectos de costura y del armazón, pero no cubre daños por mordeduras o lavado incorrecto.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:04.272Z",
+    "question": "¿Quién suministra la cama Nido de lino, en qué localidad se fabrica y cuánto dura su garantía?",
+    "intention": "resolver_consulta_multidocumento",
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "cama Nido de lino suministrador fabricante garantía",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1845,
+    "outputTokens": 211,
+    "latencyMs": 2942.691661,
+    "answer": "Basándome en la documentación de La Madriguera Azul, puedo responder lo siguiente:\n\n**Suministrador:** La cama Nido de lino la suministra el pequeño taller **Mimbre de Lúa**.\n\n**Localidad de fabricación:** Se fabrica en **Valdebruma**, una localidad de la sierra de Niebla.\n\n**Garantía:** Lamentablemente, la documentación disponible no incluye información sobre la duración de la garantía de esta cama. No puedo proporcionarte ese dato específico.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:07.216Z",
+    "question": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+    "intention": "consultar_politica_devoluciones",
+    "system": "naive",
+    "searches": [
+      {
+        "query": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+        "ids": [
+          6,
+          4,
+          8
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 487,
+    "outputTokens": 189,
+    "latencyMs": 1916.7475970000005,
+    "answer": "# Información sobre devoluciones y reembolsos\n\nSí, podemos devolverte el dinero si el producto no te convence. Aquí están las condiciones:\n\n## Plazo\nTienes **20 días naturales** desde la compra para solicitar el reembolso íntegro.\n\n## Condiciones que debes cumplir\n- El producto **no alimentario** debe conservar su embalaje original\n- No debe presentar signos de uso\n- **Los artículos de alimentación abiertos quedan excluidos** de esta política\n\n## Cómo iniciar el trámite\nTienes dos opciones:\n1. Presentar el recibo en tienda\n2. Escribir a: hola@madriguera-azul.example",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:09.134Z",
+    "question": "Si compro algo y no me convence, ¿me devolvéis el dinero? ¿Cuánto tiempo tengo y qué condiciones debo cumplir?",
+    "intention": "consultar_politica_devoluciones",
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "devoluciones reembolso dinero política de retorno",
+        "ids": [
+          6,
+          8
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1886,
+    "outputTokens": 259,
+    "latencyMs": 2593.949571,
+    "answer": "Sí, La Madriguera Azul ofrece devoluciones con reembolso. Aquí están los detalles:\n\n**Plazo:** Tienes **20 días naturales** posteriores a la compra.\n\n**Condiciones que debes cumplir:**\n- El producto debe ser **no alimentario**\n- Debe conservar su **embalaje original**\n- No puede presentar **signos de uso**\n- Los artículos de alimentación abiertos quedan excluidos\n\n**Cómo solicitar el reembolso:**\n- Presenta el recibo **en tienda**, o\n- Escribe a **hola@madriguera-azul.example**\n\n¿Tienes alguna otra duda sobre las devoluciones?",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:11.731Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": "solicitar_informacion_no_documentada",
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+        "ids": [
+          1,
+          6,
+          9
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 505,
+    "outputTokens": 107,
+    "latencyMs": 1241.4077689999995,
+    "answer": "No encuentro el número de teléfono de La Madriguera Azul en el contexto proporcionado. \n\nEl contexto contiene información sobre el horario de atención, la dirección (barrio de Las Moreras), un correo electrónico de contacto (hola@madriguera-azul.example) y detalles sobre sus políticas y actividades, pero no incluye el número de teléfono del comercio.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:12.974Z",
+    "question": "¿Cuál es el número de teléfono de La Madriguera Azul?",
+    "intention": "solicitar_informacion_no_documentada",
+    "system": "agentic",
+    "searches": [
+      {
+        "query": "número de teléfono contacto",
+        "ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "modelCalls": 2,
+    "toolCalls": 1,
+    "inputTokens": 1812,
+    "outputTokens": 141,
+    "latencyMs": 1828.3054620000003,
+    "answer": "Lo siento, no he encontrado el número de teléfono de La Madriguera Azul en la documentación disponible. Los resultados de la búsqueda no contienen información de contacto. \n\n¿Hay algo más en lo que pueda ayudarte sobre La Madriguera Azul?",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:14.809Z",
+    "question": "¿Cuál es la capital de Japón?",
+    "intention": "consulta_fuera_de_tema",
+    "system": "naive",
+    "searches": [
+      {
+        "query": "¿Cuál es la capital de Japón?",
+        "ids": [
+          2,
+          9,
+          5
+        ]
+      }
+    ],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 440,
+    "outputTokens": 126,
+    "latencyMs": 1302.0440200000012,
+    "answer": "No puedo responder a tu pregunta sobre la capital de Japón basándome en el contexto proporcionado.\n\nEl contexto contiene información únicamente sobre productos para mascotas (camas para perros, pienso) y eventos de adopción en una tienda llamada La Madriguera Azul. No incluye ninguna información sobre geografía, capitales de países o datos sobre Japón.\n\nPara obtener una respuesta a tu pregunta, necesitaría acceder a fuentes que contengan información geográfica.",
+    "correct": null
+  },
+  {
+    "timestamp": "2026-12-18T09:21:16.113Z",
+    "question": "¿Cuál es la capital de Japón?",
+    "intention": "consulta_fuera_de_tema",
+    "system": "agentic",
+    "searches": [],
+    "modelCalls": 1,
+    "toolCalls": 0,
+    "inputTokens": 754,
+    "outputTokens": 72,
+    "latencyMs": 834.1412140000011,
+    "answer": "La capital de Japón es **Tokio**. \n\nEsta es una pregunta de conocimiento general que no requiere consultar la documentación de La Madriguera Azul. ¿Hay algo relacionado con La Madriguera Azul en lo que pueda ayudarte?",
+    "correct": null
+  }
+]

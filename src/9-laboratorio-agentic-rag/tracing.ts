@@ -11,6 +11,7 @@ const searchTraceSchema = z.object({
 const traceSchema = z.object({
   timestamp: z.string(),
   question: z.string(),
+  intention: z.string().nullable().default(null),
   system: z.enum(["naive", "agentic"]),
   searches: z.array(searchTraceSchema),
   modelCalls: z.number().int().nonnegative(),
@@ -19,12 +20,14 @@ const traceSchema = z.object({
   outputTokens: z.number().nonnegative(),
   latencyMs: z.number().nonnegative(),
   answer: z.string().nullable(),
+  // Reviewed manually: null until someone sets it to true or false.
+  correct: z.boolean().nullable().default(null),
   error: z.string().optional(),
 });
 const tracesSchema = z.array(traceSchema);
 
 type TraceSystem = "naive" | "agentic";
-type Trace = z.infer<typeof traceSchema>;
+export type Trace = z.output<typeof traceSchema>;
 type TokenUsage =
   { prompt_tokens?: number; completion_tokens?: number } | null | undefined;
 
@@ -39,18 +42,21 @@ function isMissingFileError(error: unknown): boolean {
   );
 }
 
-async function appendTrace(trace: Trace): Promise<void> {
-  let existingTraces: Trace[] = [];
+export async function readTraces(): Promise<Trace[]> {
   try {
-    existingTraces = tracesSchema.parse(
+    return tracesSchema.parse(
       JSON.parse(await fs.readFile(tracePath, "utf-8")),
     );
   } catch (error) {
-    if (!isMissingFileError(error)) {
-      throw error;
+    if (isMissingFileError(error)) {
+      return [];
     }
+    throw error;
   }
+}
 
+async function appendTrace(trace: Trace): Promise<void> {
+  const existingTraces = await readTraces();
   const serializedTraces = `${JSON.stringify([...existingTraces, trace], null, 2)}\n`;
   const temporaryPath = `${tracePath}.tmp`;
   await fs.writeFile(temporaryPath, serializedTraces, "utf-8");
@@ -68,10 +74,11 @@ export class QueryTrace {
   readonly #startedAt = performance.now();
   #saved = false;
 
-  constructor(system: TraceSystem, question: string) {
+  constructor(system: TraceSystem, question: string, intention?: string) {
     this.#trace = {
       timestamp: new Date().toISOString(),
       question,
+      intention: intention ?? null,
       system,
       searches: [],
       modelCalls: 0,
@@ -80,6 +87,7 @@ export class QueryTrace {
       outputTokens: 0,
       latencyMs: 0,
       answer: null,
+      correct: null,
     };
   }
 

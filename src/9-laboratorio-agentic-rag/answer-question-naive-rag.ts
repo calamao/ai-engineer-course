@@ -15,12 +15,13 @@ export async function answerQuestionNaiveRAG(
   search: SearchFunction,
   question: string,
   k: number,
+  intention?: string,
 ): Promise<string> {
   if (!question.trim()) {
     throw new Error("The question cannot be empty.");
   }
 
-  const trace = new QueryTrace("naive", question);
+  const trace = new QueryTrace("naive", question, intention);
   try {
     const results = await search(question, k);
     trace.recordSearch(question, results);
