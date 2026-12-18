@@ -1,6 +1,8 @@
 ## Commands
 
-- `npm run practice-9` — Asks questions in _preguntas.json_ (previously generating embeddings if not available in _"indice.json"_) against the 2 RAGs (naive and agentic).. writes results in _trazas.json_
+- `npm run practice-9` — Asks questions in _preguntas.json_ against the 2 RAGs (naive and agentic).. writes results in _trazas.json_
+
+Previous to _search_ (when _loadIndex_) will generate embeddings for all the documents if not available in _"indice.json"_
 
 - `npm run practice-9:report` — Reads _trazas.json_ and generates _informe.md_ with the table of results (which is linked in **Informe** section)
 
