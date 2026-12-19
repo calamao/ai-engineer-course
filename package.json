@@ -11,7 +11,10 @@
     "practice-7:search-books": "tsx src/7-laboratorio-7/search-books.ts",
     "practice-8": "tsx src/8-laboratorio-8/index.ts",
     "practice-9": "tsx src/9-laboratorio-agentic-rag/index.ts",
-    "practice-9:report": "tsx src/9-laboratorio-agentic-rag/report.ts"
+    "practice-9:report": "tsx src/9-laboratorio-agentic-rag/report.ts",
+    "practice-10:index-db": "tsx src/10-laboratorio-pgvector/langchain/index-db.ts",
+    "practice-10:add-document": "tsx src/10-laboratorio-pgvector/langchain/add-document.ts",
+    "practice-10:rag": "tsx src/10-laboratorio-pgvector/rag.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.92",

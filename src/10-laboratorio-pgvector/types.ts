@@ -13,4 +13,13 @@ export type Chunk = {
   similitud: number;
 };
 
-export type Search = (pregunta: string, k: number) => Promise<Chunk[]>;
+export type SearchContext = {
+  /** Devuelve documentos con una fecha estrictamente posterior a esta fecha ISO. */
+  date?: { gt: string };
+};
+
+export type Search = (
+  pregunta: string,
+  k: number,
+  context?: SearchContext,
+) => Promise<Chunk[]>;

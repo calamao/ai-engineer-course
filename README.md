@@ -35,3 +35,7 @@ See the [Practice 8 README](src/8-laboratorio-8/README.md) for setup and impleme
 ## Practice 9
 
 See the [Practice 9 README](src/9-laboratorio-agentic-rag/README.md) for setup and implementation details.
+
+## Practice 10
+
+See the [Practice 10 README](src/10-laboratorio-pgvector/README.md) for setup and implementation details.
