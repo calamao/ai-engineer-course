@@ -29,6 +29,24 @@ Stop PostgreSQL when finished:
 docker compose -f src/10-laboratorio-pgvector/compose.yaml down
 ```
 
+## Normal workflow
+
+After completing setup, run these commands from the repository root:
+
+1. Start PostgreSQL and wait until `docker compose ... ps` reports it as healthy:
+   ```bash
+   docker compose -f src/10-laboratorio-pgvector/compose.yaml up -d
+   docker compose -f src/10-laboratorio-pgvector/compose.yaml ps
+   ```
+2. Index the documents:
+   ```bash
+   npm run practice-10:index-db
+   ```
+3. Run the RAG question:
+   ```bash
+   npm run practice-10:rag
+   ```
+
 ## Scripts
 
 Question has not been added as a parameter and it is hardcoded.
